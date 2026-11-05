@@ -25,11 +25,17 @@ public class NeoLanguages extends LanguageProvider {
                 name = name.replace("_ore", "");
             }
             add(ore.getBlock(), NeoString.toTitleSpaced(name));
+
+            if (Registration.getUnstableOreItem(ore) != null) {
+                add(Registration.getUnstableOreItem(ore).get(),
+                        "Unstable " + NeoString.toTitleSpaced(ore.getName()));
+            }
         }
 
         add(Registration.EXPLODING_NETHER_ORES_CREATIVE_TAB_BLOCK.get(),
                 NeoString.toTitleSpaced(Registration.EXPLODING_NETHER_ORES_CREATIVE_TAB_BLOCK.getId().getPath()));
 
+        add("item." + NetherendingOres.MOD_ID + ".nether_quartz_pickaxe", "Nether Quartz Pickaxe");
         add("item." + NetherendingOres.MOD_ID + ".unstable_ore.desc", "Unstable - cannot be placed or used");
     }
 

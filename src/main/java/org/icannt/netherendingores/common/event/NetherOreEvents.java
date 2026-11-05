@@ -3,6 +3,7 @@ package org.icannt.netherendingores.common.event;
 import org.icannt.netherendingores.NetherendingOres;
 import org.icannt.netherendingores.common.NetherOreMechanics;
 import org.icannt.netherendingores.common.entity.ArmedNetherOreEntity;
+import org.icannt.netherendingores.config.NeoConfig;
 import org.icannt.netherendingores.lib.NeoLog;
 
 import net.minecraft.core.BlockPos;
@@ -47,7 +48,7 @@ public final class NetherOreEvents {
             if (silkTouch) {
                 // Silk Touch can safely defuse an ore that was already primed.
                 armedOre.discard();
-            } else {
+            } else if (NeoConfig.UNSTABLE_DROPS.get()) {
                 // Mining a primed ore still yields a drop, but it is a
                 // convincing fake that cannot be used.
                 NetherOreMechanics.replaceWithUnstableDrops(event);
@@ -62,7 +63,10 @@ public final class NetherOreEvents {
         ServerPlayer player = event.getBreaker() instanceof ServerPlayer serverPlayer
                 && isRealSurvivalPlayer(serverPlayer) ? serverPlayer : null;
         if (player != null) {
-            int angered = NetherOreMechanics.angerPiglins(level, pos, player);
+            // The Nether Quartz Pickaxe (ours or AE2's) is a safer tool.
+            float hazardMultiplier = NetherOreMechanics.isNetherQuartzPickaxe(event.getTool()) ? 0.5F : 1.0F;
+
+            int angered = NetherOreMechanics.angerPiglins(level, pos, player, hazardMultiplier);
             if (angered > 0) {
                 NeoLog.info("Angered " + angered + " Zombified Piglins after mining "
                         + event.getState().getBlock().getName().getString() + " at " + pos.toShortString());
@@ -70,7 +74,7 @@ public final class NetherOreEvents {
 
             // Machines and automation often break blocks through fake players.
             // Only a real survival player should start the mining hazards.
-            NetherOreMechanics.armNearbyOres(level, pos);
+            NetherOreMechanics.armNearbyOres(level, pos, hazardMultiplier);
         }
     }
 
@@ -106,8 +110,9 @@ public final class NetherOreEvents {
 
         // Our anger is a short-lived local hazard. Do not carry saved anger
         // across chunk unloads or world sessions; otherwise a player can be
-        // attacked by Piglins long after the ore was mined.
-        if (piglin.isAngry() || piglin.getPersistentAngerTarget() != null) {
+        // attacked by Piglins long after the ore was mined. Only anger marked
+        // as ore-caused is cleared so vanilla anger remains intact.
+        if (NetherOreMechanics.hasOreAnger((ServerLevel) event.getLevel(), piglin)) {
             NetherOreMechanics.clearPiglinAnger(piglin);
         }
     }

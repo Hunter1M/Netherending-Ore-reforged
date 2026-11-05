@@ -5,7 +5,8 @@
       "electrodynamics",
       "thermal",
       "thermal_foundation",
-      "thermalfoundation"
+      "thermalfoundation",
+      "immersiveengineering"
     ],
     "ore": {
       "discard_chance_on_air_exposure": 0.0,
@@ -25,7 +26,10 @@
     "tags": [
       "c:gems/niter",
       "c:dusts/niter",
-      "c:ores/niter"
+      "c:dusts/saltpeter",
+      "explodingnetherores:fallbacks/niter",
+      "c:ores/niter",
+      "c:ores/saltpeter"
     ]
   }
 }

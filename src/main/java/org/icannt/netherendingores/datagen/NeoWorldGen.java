@@ -22,7 +22,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.levelgen.GenerationStep;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
-import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.configurations.OreConfiguration;
 import net.minecraft.world.level.levelgen.placement.BiomeFilter;
 import net.minecraft.world.level.levelgen.placement.CountPlacement;
@@ -66,18 +65,11 @@ public class NeoWorldGen extends DatapackBuiltinEntriesProvider {
             );
 
             NetherOreWorldgen.WorldgenCondition condition = NetherOreWorldgen.condition(settings.ore());
-            if (condition.always()) {
-                context.register(
-                        NetherOreWorldgen.configuredFeature(settings.ore()),
-                        new ConfiguredFeature<>(Feature.ORE, configuration)
-                );
-            } else {
-                context.register(
-                        NetherOreWorldgen.configuredFeature(settings.ore()),
-                        new ConfiguredFeature<>(Registration.CONDITIONAL_ORE.get(),
-                                new ConditionalOreConfiguration(configuration, condition.mods(), condition.tags()))
-                );
-            }
+            context.register(
+                    NetherOreWorldgen.configuredFeature(settings.ore()),
+                    new ConfiguredFeature<>(Registration.CONDITIONAL_ORE.get(),
+                            new ConditionalOreConfiguration(configuration, condition.always(), condition.mods(), condition.tags()))
+            );
         }
     }
 

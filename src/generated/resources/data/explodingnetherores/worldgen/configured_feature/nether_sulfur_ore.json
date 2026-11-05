@@ -5,6 +5,7 @@
       "mekanism",
       "nuclearcraft",
       "electrodynamics",
+      "immersiveengineering",
       "thermal",
       "thermal_foundation",
       "thermalfoundation"
@@ -27,6 +28,7 @@
     "tags": [
       "c:gems/sulfur",
       "c:dusts/sulfur",
+      "explodingnetherores:fallbacks/sulfur",
       "c:ores/sulfur"
     ]
   }

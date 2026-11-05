@@ -2,10 +2,13 @@ package org.icannt.netherendingores;
 
 import static org.icannt.netherendingores.NetherendingOres.MOD_ID;
 
+import java.util.EnumMap;
+import java.util.Map;
 import java.util.stream.Stream;
 
 import org.icannt.netherendingores.common.block.NeoOreBlocks;
 import org.icannt.netherendingores.common.entity.ArmedNetherOreEntity;
+import org.icannt.netherendingores.common.item.NetherQuartzPickaxeItem;
 import org.icannt.netherendingores.common.loot.TagNotEmptyCondition;
 import org.icannt.netherendingores.worldgen.ConditionalOreFeature;
 
@@ -22,6 +25,7 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -29,6 +33,7 @@ import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.storage.loot.predicates.LootItemConditionType;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
@@ -43,6 +48,13 @@ public class Registration {
     public static final DeferredRegister<DataComponentType<?>> DATA_COMPONENTS = DeferredRegister.create(Registries.DATA_COMPONENT_TYPE, MOD_ID);
     public static final DeferredRegister<EntityType<?>> ENTITY_TYPES = DeferredRegister.create(Registries.ENTITY_TYPE, MOD_ID);
     public static final DeferredRegister<Feature<?>> FEATURES = DeferredRegister.create(Registries.FEATURE, MOD_ID);
+
+    private static final Map<NeoOreBlocks, DeferredItem<Item>> UNSTABLE_ORE_ITEMS = new EnumMap<>(NeoOreBlocks.class);
+
+    /**
+     * Fallback Nether Quartz Pickaxe used only when Applied Energistics 2 is absent.
+     */
+    public static DeferredItem<Item> NETHER_QUARTZ_PICKAXE;
 
     public static final DeferredHolder<LootItemConditionType, LootItemConditionType> TAG_NOT_EMPTY = LOOT_CONDITION_TYPES.register(
             "tag_not_empty",
@@ -98,6 +110,9 @@ public class Registration {
                         for (NeoOreBlocks ore : NeoOreBlocks.values()) {
                             output.accept(ore.getItem());
                         }
+                        if (NETHER_QUARTZ_PICKAXE != null) {
+                            output.accept(NETHER_QUARTZ_PICKAXE.get());
+                        }
                         output.accept(EXPLODING_NETHER_ORES_CREATIVE_TAB_BLOCK_ITEM.get());
                     })
                     .build()
@@ -113,6 +128,25 @@ public class Registration {
 
             ore.setBlock(block, blockTag);
             ore.setItem(item, itemTag);
+
+            if (ore.isNether()) {
+                // The fake drop is a distinct item so it cannot match c:ores/* tags
+                // or be placed as the real block.
+                final DeferredItem<Item> unstableItem = ITEMS.register(
+                        "unstable_" + ore.getName(),
+                        () -> new Item(new Item.Properties().stacksTo(1))
+                );
+                UNSTABLE_ORE_ITEMS.put(ore, unstableItem);
+            }
+        }
+
+        // AE2 already provides this tool; only register our fallback when it is absent.
+        ModList modList = ModList.get();
+        if (modList == null || !modList.isLoaded("ae2")) {
+            NETHER_QUARTZ_PICKAXE = ITEMS.register(
+                    "nether_quartz_pickaxe",
+                    () -> new NetherQuartzPickaxeItem(new Item.Properties().stacksTo(1))
+            );
         }
 
         BLOCKS.register(bus);
@@ -126,6 +160,19 @@ public class Registration {
 
     public static Stream<Block> getBlocks() {
         return BLOCKS.getEntries().stream().map(DeferredHolder::get);
+    }
+
+    public static DeferredItem<Item> getUnstableOreItem(NeoOreBlocks ore) {
+        return UNSTABLE_ORE_ITEMS.get(ore);
+    }
+
+    public static Item getUnstableOreItem(Block block) {
+        for (Map.Entry<NeoOreBlocks, DeferredItem<Item>> entry : UNSTABLE_ORE_ITEMS.entrySet()) {
+            if (entry.getKey().getBlock() == block) {
+                return entry.getValue().get();
+            }
+        }
+        return Items.AIR;
     }
 
     public static <B extends Block> DeferredItem<BlockItem> fromBlock(DeferredBlock<B> block) {

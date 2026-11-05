@@ -4,10 +4,7 @@
     "mods": [
       "mekanism",
       "nuclearcraft",
-      "electrodynamics",
-      "thermal",
-      "thermal_foundation",
-      "thermalfoundation"
+      "electrodynamics"
     ],
     "ore": {
       "discard_chance_on_air_exposure": 0.0,
@@ -27,6 +24,8 @@
     "tags": [
       "c:gems/fluorite",
       "c:dusts/fluorite",
+      "c:raw_materials/fluorite",
+      "explodingnetherores:fallbacks/fluorite",
       "c:ores/fluorite"
     ]
   }

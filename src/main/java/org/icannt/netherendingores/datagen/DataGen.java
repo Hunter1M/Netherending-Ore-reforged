@@ -37,6 +37,7 @@ public class DataGen {
                     List.of(new LootTableProvider.SubProviderEntry(NeoLootTables::new, LootContextParamSets.BLOCK)),
                     lookupProvider
             ));
+            generator.addProvider(true, new NeoRecipes(output, lookupProvider));
             generator.addProvider(true, new NeoWorldGen(output, lookupProvider));
         }
 

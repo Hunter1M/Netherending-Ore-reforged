@@ -14,11 +14,12 @@ import net.minecraft.world.level.levelgen.feature.configurations.OreConfiguratio
  * ore available. The wrapped ore only generates when at least one of those
  * conditions is present.
  */
-public record ConditionalOreConfiguration(OreConfiguration ore, List<String> mods, List<ResourceLocation> tags)
+public record ConditionalOreConfiguration(OreConfiguration ore, boolean always, List<String> mods, List<ResourceLocation> tags)
         implements FeatureConfiguration {
 
     public static final Codec<ConditionalOreConfiguration> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             OreConfiguration.CODEC.fieldOf("ore").forGetter(ConditionalOreConfiguration::ore),
+            Codec.BOOL.optionalFieldOf("always", false).forGetter(ConditionalOreConfiguration::always),
             Codec.STRING.listOf().optionalFieldOf("mods", List.of()).forGetter(ConditionalOreConfiguration::mods),
             ResourceLocation.CODEC.listOf().optionalFieldOf("tags", List.of()).forGetter(ConditionalOreConfiguration::tags)
     ).apply(instance, ConditionalOreConfiguration::new));

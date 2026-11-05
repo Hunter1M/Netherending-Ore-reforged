@@ -9,7 +9,8 @@
       "thermal",
       "thermal_foundation",
       "thermalfoundation",
-      "immersiveengineering"
+      "immersiveengineering",
+      "projectred_exploration"
     ],
     "ore": {
       "discard_chance_on_air_exposure": 0.0,

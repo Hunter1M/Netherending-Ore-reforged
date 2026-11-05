@@ -91,6 +91,35 @@
                         }
                       ],
                       "name": "c:dusts/cinnabar"
+                    },
+                    {
+                      "type": "minecraft:tag",
+                      "conditions": [
+                        {
+                          "condition": "explodingnetherores:tag_not_empty",
+                          "tag": "explodingnetherores:fallbacks/cinnabar"
+                        }
+                      ],
+                      "expand": true,
+                      "functions": [
+                        {
+                          "add": false,
+                          "count": 1.0,
+                          "function": "minecraft:set_count"
+                        },
+                        {
+                          "enchantment": "minecraft:fortune",
+                          "formula": "minecraft:uniform_bonus_count",
+                          "function": "minecraft:apply_bonus",
+                          "parameters": {
+                            "bonusMultiplier": 1
+                          }
+                        },
+                        {
+                          "function": "minecraft:explosion_decay"
+                        }
+                      ],
+                      "name": "explodingnetherores:fallbacks/cinnabar"
                     }
                   ],
                   "conditions": [
@@ -104,6 +133,10 @@
                         {
                           "condition": "explodingnetherores:tag_not_empty",
                           "tag": "c:dusts/cinnabar"
+                        },
+                        {
+                          "condition": "explodingnetherores:tag_not_empty",
+                          "tag": "explodingnetherores:fallbacks/cinnabar"
                         }
                       ]
                     }

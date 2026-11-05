@@ -3,6 +3,7 @@ package org.icannt.netherendingores.common.block;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.icannt.netherendingores.NetherendingOres;
 import org.icannt.netherendingores.lib.NeoString;
 
 import net.minecraft.resources.ResourceLocation;
@@ -23,9 +24,9 @@ import net.neoforged.neoforge.registries.DeferredItem;
 
 public enum NeoOreBlocks implements IOreType {
 
-    OVERWORLD_ANCIENT_DEBRIS_ORE ("ancient_debris", "overworld", 0, 0, 3F, 15F, Rarity.COMMON, true, new String[0], "", ""),
-    DEEPSLATE_ANCIENT_DEBRIS_ORE ("ancient_debris", "deepslate", 0, 0, 3F, 15F, Rarity.COMMON, true, new String[0], "", ""),
-    END_ANCIENT_DEBRIS_ORE ("ancient_debris", "end", 0, 2, 3F, 15F, Rarity.COMMON, true, new String[0], "", ""),
+    OVERWORLD_ANCIENT_DEBRIS_ORE ("ancient_debris", "overworld", 0, 3, 30F, 1200F, Rarity.COMMON, true, new String[0], "", ""),
+    DEEPSLATE_ANCIENT_DEBRIS_ORE ("ancient_debris", "deepslate", 0, 3, 30F, 1200F, Rarity.COMMON, true, new String[0], "", ""),
+    END_ANCIENT_DEBRIS_ORE ("ancient_debris", "end", 0, 3, 30F, 1200F, Rarity.COMMON, true, new String[0], "", ""),
     NETHER_COAL_ORE ("coal", "nether", 0, 0, 3F, 15F, Rarity.COMMON, true, new String[0], "", ""),
     END_COAL_ORE ("coal", "end", 0, 0, 3F, 15F, Rarity.COMMON, true, new String[0], "", ""),
     NETHER_COPPER_ORE ("copper", "nether", 0, 1, 3F, 15F, Rarity.COMMON, true, new String[0], "", ""),
@@ -270,6 +271,9 @@ public enum NeoOreBlocks implements IOreType {
     }
 
     private MapColor getMaterialColor() {
+        if ("ancient_debris".equals(getOreType())) {
+            return MapColor.COLOR_BLACK;
+        }
         return switch (getOreBaseType()) {
             case "deepslate" -> MapColor.DEEPSLATE;
             case "nether" -> MapColor.NETHER;
@@ -279,10 +283,35 @@ public enum NeoOreBlocks implements IOreType {
     }
 
     private SoundType getSound() {
+        if ("ancient_debris".equals(getOreType())) {
+            return SoundType.ANCIENT_DEBRIS;
+        }
         return switch (getOreBaseType()) {
             case "deepslate" -> SoundType.DEEPSLATE;
             case "nether" -> "gems".equals(getItemTagMaterial()) ? SoundType.NETHER_ORE : SoundType.NETHER_GOLD_ORE;
             default -> SoundType.STONE;
+        };
+    }
+
+    /**
+     * Whether this ore drops multiple items per block, used for c:ore_rates/*.
+     */
+    public boolean isDenseOre() {
+        return switch (getOreType()) {
+            case "copper", "lapis", "redstone" -> true;
+            default -> false;
+        };
+    }
+
+    /**
+     * Common tag suffix used for the block this ore is found in.
+     */
+    public String getOreGroundType() {
+        return switch (getOreBaseType()) {
+            case "overworld" -> "stone";
+            case "deepslate" -> "deepslate";
+            case "nether" -> "netherrack";
+            default -> "";
         };
     }
 
@@ -327,7 +356,11 @@ public enum NeoOreBlocks implements IOreType {
     }
 
     public String getSmeltingGroup() {
-        return getOreType() + "_" + "ingot";
+        return switch (getOreType()) {
+            case "ancient_debris" -> "netherite_scrap";
+            case "quartz" -> "quartz";
+            default -> getOreType() + "_ingot";
+        };
     }
 
     public TagKey<Item> getOreLootItemTag() {
@@ -338,7 +371,7 @@ public enum NeoOreBlocks implements IOreType {
      * Material item tags that can supply this ore's drops. The first tag is the
      * preferred drop; later tags are compatibility fallbacks such as dusts for
      * Thermal-style materials, ingots for metals, peridot for green sapphire,
-     * and yellorium for yellorite.
+     * yellorium for yellorite, and saltpeter for niter.
      */
     public List<TagKey<Item>> getOreLootItemTags() {
         if ("green_sapphire".equals(getOreType())) {
@@ -361,11 +394,76 @@ public enum NeoOreBlocks implements IOreType {
         if (!getItemTagAltMaterial().isEmpty()) {
             tags.add(commonItemTag(getItemTagAltMaterial(), getOreType()));
         }
+
+        // Mods do not always use the same common tag for the same material.
+        // Electrodynamics and Immersive Engineering call niter saltpeter,
+        // Electrodynamics supplies fluorite as a raw material, and some mods
+        // only expose uranium dust.
+        if ("niter".equals(getOreType())) {
+            tags.add(commonItemTag("dusts", "saltpeter"));
+        }
+        if ("fluorite".equals(getOreType())) {
+            tags.add(commonItemTag("raw_materials", "fluorite"));
+        }
+        if ("uranium".equals(getOreType())) {
+            tags.add(commonItemTag("dusts", "uranium"));
+        }
+
+        // Some mods (notably Thermal and BluePower) do not put all of their
+        // materials in common tags. This generated tag contains optional item
+        // ids only, so it is empty when none of those mods are installed.
+        if (!getFallbackLootItems().isEmpty()) {
+            tags.add(getFallbackLootItemTag());
+        }
+
         return List.copyOf(tags);
+    }
+
+    /**
+     * Alternative material names used by other mods for this ore.
+     */
+    public List<String> getOreAliases() {
+        return switch (getOreType()) {
+            case "green_sapphire" -> List.of("peridot");
+            case "niter" -> List.of("saltpeter");
+            case "yellorite" -> List.of("yellorium");
+            default -> List.of();
+        };
+    }
+
+    /**
+     * Optional item ids used when an installed mod provides a material but does
+     * not add it to any common material tag. These are written to a generated
+     * tag with "required": false so missing mods are ignored safely.
+     */
+    public List<ResourceLocation> getFallbackLootItems() {
+        return switch (getOreType()) {
+            case "cinnabar" -> List.of(itemId("thermal", "cinnabar"));
+            case "niter" -> List.of(
+                    itemId("thermal", "niter"),
+                    itemId("electrodynamics", "dustniter")
+            );
+            case "apatite" -> List.of(itemId("thermal", "apatite"));
+            case "fluorite" -> List.of(
+                    itemId("thermal", "fluorite"),
+                    itemId("electrodynamics", "raworefluorite")
+            );
+            case "sulfur" -> List.of(itemId("thermal", "sulfur"));
+            case "teslatite" -> List.of(itemId("bluepower", "teslatite_dust"));
+            default -> List.of();
+        };
+    }
+
+    public TagKey<Item> getFallbackLootItemTag() {
+        return ItemTags.create(ResourceLocation.fromNamespaceAndPath(NetherendingOres.MOD_ID, "fallbacks/" + getOreType()));
     }
 
     private TagKey<Item> commonItemTag(String material, String type) {
         return ItemTags.create(ResourceLocation.fromNamespaceAndPath(COMMON_NAMESPACE, material + "/" + type));
+    }
+
+    private ResourceLocation itemId(String namespace, String path) {
+        return ResourceLocation.fromNamespaceAndPath(namespace, path);
     }
 
     public static boolean isNeoOre(String path) {

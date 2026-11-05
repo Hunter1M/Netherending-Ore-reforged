@@ -1,0 +1,10 @@
+{
+  "values": [
+    "explodingnetherores:nether_copper_ore",
+    "explodingnetherores:end_copper_ore",
+    "explodingnetherores:nether_lapis_ore",
+    "explodingnetherores:end_lapis_ore",
+    "explodingnetherores:nether_redstone_ore",
+    "explodingnetherores:end_redstone_ore"
+  ]
+}

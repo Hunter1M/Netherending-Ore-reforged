@@ -9,6 +9,7 @@ import org.jetbrains.annotations.Nullable;
 
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.data.BlockTagsProvider;
@@ -26,8 +27,12 @@ public class NeoBlockTags extends BlockTagsProvider {
             tag(Tags.Blocks.ORES).add(ore.getBlock());
             tag(ore.getOreBlockTag()).add(ore.getBlock());
             tag(ore.getBlockTagKey()).add(ore.getBlock());
-            if (ore.isNether()) {
-                tag(Tags.Blocks.ORES_IN_GROUND_NETHERRACK).add(ore.getBlock());
+            tag(ore.isDenseOre() ? Tags.Blocks.ORE_RATES_DENSE : Tags.Blocks.ORE_RATES_SINGULAR)
+                    .add(ore.getBlock());
+            String ground = ore.getOreGroundType();
+            if (!ground.isEmpty()) {
+                tag(BlockTags.create(ResourceLocation.fromNamespaceAndPath("c", "ores_in_ground/" + ground)))
+                        .add(ore.getBlock());
             }
             tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ore.getBlock());
             if (ore.getHarvestLevel() > 0) {

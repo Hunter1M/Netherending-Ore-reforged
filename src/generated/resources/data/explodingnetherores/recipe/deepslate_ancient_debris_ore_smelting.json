@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 2.0,
+  "group": "netherite_scrap",
+  "ingredient": {
+    "item": "explodingnetherores:deepslate_ancient_debris_ore"
+  },
+  "result": {
+    "count": 1,
+    "id": "minecraft:netherite_scrap"
+  }
+}

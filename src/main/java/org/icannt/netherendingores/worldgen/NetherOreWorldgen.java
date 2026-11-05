@@ -128,16 +128,17 @@ public final class NetherOreWorldgen {
 
     private static final List<String> TIN_MODS = List.of(
             "mekanism", "nuclearcraft", "electrodynamics", "ic2", "ic2classic", "ic2nostalgia",
-            "thermal", "thermal_foundation", "thermalfoundation");
+            "thermal", "thermal_foundation", "thermalfoundation", "forestry", "projectred_exploration");
     private static final List<String> LEAD_MODS = List.of(
             "mekanism", "nuclearcraft", "electrodynamics", "ic2", "ic2classic", "ic2nostalgia",
             "thermal", "thermal_foundation", "thermalfoundation", "immersiveengineering");
     private static final List<String> SILVER_MODS = List.of(
             "nuclearcraft", "electrodynamics", "ic2classic", "ic2nostalgia",
-            "thermal", "thermal_foundation", "thermalfoundation", "immersiveengineering");
+            "thermal", "thermal_foundation", "thermalfoundation", "immersiveengineering",
+            "projectred_exploration");
     private static final List<String> NICKEL_MODS = List.of(
-            "thermal", "thermal_foundation", "thermalfoundation", "immersiveengineering");
-    private static final List<String> OSMIUM_MODS = List.of("mekanism");
+            "thermal", "thermal_foundation", "thermalfoundation", "immersiveengineering", "nuclearcraft");
+    private static final List<String> OSMIUM_MODS = List.of("mekanism", "nuclearcraft");
     private static final List<String> URANIUM_MODS = List.of(
             "mekanism", "nuclearcraft", "electrodynamics", "ic2", "ic2classic", "ic2nostalgia",
             "bigreactors", "extremereactors", "biggerreactors", "immersiveengineering");
@@ -150,15 +151,15 @@ public final class NetherOreWorldgen {
     private static final List<String> CINNABAR_MODS = List.of(
             "thermal", "thermal_foundation", "thermalfoundation", "thaumcraft");
     private static final List<String> FLUORITE_MODS = List.of(
-            "mekanism", "nuclearcraft", "electrodynamics",
-            "thermal", "thermal_foundation", "thermalfoundation");
+            "mekanism", "nuclearcraft", "electrodynamics");
     private static final List<String> NITER_MODS = List.of(
-            "electrodynamics", "thermal", "thermal_foundation", "thermalfoundation");
+            "electrodynamics", "thermal", "thermal_foundation", "thermalfoundation", "immersiveengineering");
     private static final List<String> SULFUR_MODS = List.of(
-            "mekanism", "nuclearcraft", "electrodynamics",
+            "mekanism", "nuclearcraft", "electrodynamics", "immersiveengineering",
             "thermal", "thermal_foundation", "thermalfoundation");
     private static final List<String> PROJECT_RED_MODS = List.of("projectred_core", "projectred_exploration");
     private static final List<String> TUNGSTEN_MODS = List.of("nuclearcraft");
+    private static final List<String> TESLATITE_MODS = List.of("bluepower");
 
     private static final Map<NeoOreBlocks, WorldgenCondition> CONDITIONS = Map.ofEntries(
             Map.entry(NeoOreBlocks.NETHER_AMETHYST_ORE, WorldgenCondition.modded(List.of(), NeoOreBlocks.NETHER_AMETHYST_ORE)),
@@ -174,7 +175,7 @@ public final class NetherOreWorldgen {
             Map.entry(NeoOreBlocks.NETHER_SAPPHIRE_ORE, WorldgenCondition.modded(PROJECT_RED_MODS, NeoOreBlocks.NETHER_SAPPHIRE_ORE)),
             Map.entry(NeoOreBlocks.NETHER_SILVER_ORE, WorldgenCondition.modded(SILVER_MODS, NeoOreBlocks.NETHER_SILVER_ORE)),
             Map.entry(NeoOreBlocks.NETHER_SULFUR_ORE, WorldgenCondition.modded(SULFUR_MODS, NeoOreBlocks.NETHER_SULFUR_ORE)),
-            Map.entry(NeoOreBlocks.NETHER_TESLATITE_ORE, WorldgenCondition.modded(List.of(), NeoOreBlocks.NETHER_TESLATITE_ORE)),
+            Map.entry(NeoOreBlocks.NETHER_TESLATITE_ORE, WorldgenCondition.modded(TESLATITE_MODS, NeoOreBlocks.NETHER_TESLATITE_ORE)),
             Map.entry(NeoOreBlocks.NETHER_TIN_ORE, WorldgenCondition.modded(TIN_MODS, NeoOreBlocks.NETHER_TIN_ORE)),
             Map.entry(NeoOreBlocks.NETHER_TUNGSTEN_ORE, WorldgenCondition.modded(TUNGSTEN_MODS, NeoOreBlocks.NETHER_TUNGSTEN_ORE)),
             Map.entry(NeoOreBlocks.NETHER_URANIUM_ORE, WorldgenCondition.modded(URANIUM_MODS, NeoOreBlocks.NETHER_URANIUM_ORE)),
@@ -229,9 +230,8 @@ public final class NetherOreWorldgen {
             tags.add(tag.location().toString());
         }
         tags.add("c:ores/" + ore.getOreType());
-
-        if (ore == NeoOreBlocks.NETHER_GREEN_SAPPHIRE_ORE) {
-            tags.add("c:ores/peridot");
+        for (String alias : ore.getOreAliases()) {
+            tags.add("c:ores/" + alias);
         }
         return List.copyOf(tags);
     }

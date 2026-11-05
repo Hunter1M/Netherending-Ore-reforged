@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "thermal:niter",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:dustniter",
+      "required": false
+    }
+  ]
+}

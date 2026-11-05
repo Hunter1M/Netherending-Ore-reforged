@@ -24,6 +24,7 @@ import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
 import net.minecraft.world.level.storage.loot.predicates.AnyOfCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
+import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 
 public class NeoLootTables extends BlockLootSubProvider {
 
@@ -37,11 +38,12 @@ public class NeoLootTables extends BlockLootSubProvider {
             Block block = ore.getBlock();
 
             if (ore.isVanilla()) {
-                add(block, createSilkTouchDispatchTable(block, createDrop(ore, ore.getVanillaLootItem())));
+                add(block, createSilkTouchDispatchTable(block, createVanillaDrop(ore)));
             } else {
                 // Try the preferred material tag, then compatibility fallbacks
-                // such as dusts for sulfur/niter, ingots for metals/tungsten,
-                // peridot for green sapphire, and yellorium for yellorite.
+                // such as dusts for sulfur, saltpeter for niter, ingots for
+                // metals/tungsten, peridot for green sapphire, yellorium for
+                // yellorite, and direct item ids for mods without material tags.
                 LootItemCondition.Builder anyTagAvailable = AnyOfCondition.anyOf(
                         ore.getOreLootItemTags().stream()
                                 .map(TagNotEmptyCondition::new)
@@ -65,10 +67,25 @@ public class NeoLootTables extends BlockLootSubProvider {
         dropSelf(Registration.EXPLODING_NETHER_ORES_CREATIVE_TAB_BLOCK.get());
     }
 
-    private LootPoolEntryContainer.Builder<?> createDrop(NeoOreBlocks ore, Item item) {
-        return applyExplosionDecay(ore.getBlock(), LootItem.lootTableItem(item)
-                .apply(SetItemCountFunction.setCount(ConstantValue.exactly(1.0F)))
-                .apply(ApplyBonusCount.addUniformBonusCount(fortune(), 1)));
+    private LootPoolEntryContainer.Builder<?> createVanillaDrop(NeoOreBlocks ore) {
+        Block block = ore.getBlock();
+        Item item = ore.getVanillaLootItem();
+
+        // Match vanilla drop counts and fortune formulas for vanilla materials.
+        return switch (ore.getOreType()) {
+            case "copper" -> applyExplosionDecay(block, LootItem.lootTableItem(item)
+                    .apply(SetItemCountFunction.setCount(UniformGenerator.between(2.0F, 5.0F)))
+                    .apply(ApplyBonusCount.addOreBonusCount(fortune())));
+            case "lapis" -> applyExplosionDecay(block, LootItem.lootTableItem(item)
+                    .apply(SetItemCountFunction.setCount(UniformGenerator.between(4.0F, 9.0F)))
+                    .apply(ApplyBonusCount.addOreBonusCount(fortune())));
+            case "redstone" -> applyExplosionDecay(block, LootItem.lootTableItem(item)
+                    .apply(SetItemCountFunction.setCount(UniformGenerator.between(4.0F, 5.0F)))
+                    .apply(ApplyBonusCount.addUniformBonusCount(fortune())));
+            default -> applyExplosionDecay(block, LootItem.lootTableItem(item)
+                    .apply(SetItemCountFunction.setCount(ConstantValue.exactly(1.0F)))
+                    .apply(ApplyBonusCount.addOreBonusCount(fortune())));
+        };
     }
 
     private Holder<Enchantment> fortune() {

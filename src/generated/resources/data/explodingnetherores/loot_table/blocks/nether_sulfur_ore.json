@@ -91,6 +91,35 @@
                         }
                       ],
                       "name": "c:dusts/sulfur"
+                    },
+                    {
+                      "type": "minecraft:tag",
+                      "conditions": [
+                        {
+                          "condition": "explodingnetherores:tag_not_empty",
+                          "tag": "explodingnetherores:fallbacks/sulfur"
+                        }
+                      ],
+                      "expand": true,
+                      "functions": [
+                        {
+                          "add": false,
+                          "count": 1.0,
+                          "function": "minecraft:set_count"
+                        },
+                        {
+                          "enchantment": "minecraft:fortune",
+                          "formula": "minecraft:uniform_bonus_count",
+                          "function": "minecraft:apply_bonus",
+                          "parameters": {
+                            "bonusMultiplier": 1
+                          }
+                        },
+                        {
+                          "function": "minecraft:explosion_decay"
+                        }
+                      ],
+                      "name": "explodingnetherores:fallbacks/sulfur"
                     }
                   ],
                   "conditions": [
@@ -104,6 +133,10 @@
                         {
                           "condition": "explodingnetherores:tag_not_empty",
                           "tag": "c:dusts/sulfur"
+                        },
+                        {
+                          "condition": "explodingnetherores:tag_not_empty",
+                          "tag": "explodingnetherores:fallbacks/sulfur"
                         }
                       ]
                     }

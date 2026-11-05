@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "thermal:fluorite",
+      "required": false
+    },
+    {
+      "id": "electrodynamics:raworefluorite",
+      "required": false
+    }
+  ]
+}

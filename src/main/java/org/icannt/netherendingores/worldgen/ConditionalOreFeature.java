@@ -3,6 +3,7 @@ package org.icannt.netherendingores.worldgen;
 import java.util.Optional;
 
 import org.icannt.netherendingores.NetherendingOres;
+import org.icannt.netherendingores.config.NeoConfig;
 
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
@@ -49,6 +50,13 @@ public class ConditionalOreFeature extends Feature<ConditionalOreConfiguration> 
     }
 
     private static boolean shouldGenerate(ConditionalOreConfiguration config) {
+        if (!NeoConfig.WORLDGEN_ENABLED.get()) {
+            return false;
+        }
+        if (config.always()) {
+            return true;
+        }
+
         ModList modList = ModList.get();
         if (modList != null) {
             for (String modId : config.mods()) {

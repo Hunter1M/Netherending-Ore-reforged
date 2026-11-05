@@ -10,7 +10,9 @@
       "ic2nostalgia",
       "thermal",
       "thermal_foundation",
-      "thermalfoundation"
+      "thermalfoundation",
+      "forestry",
+      "projectred_exploration"
     ],
     "ore": {
       "discard_chance_on_air_exposure": 0.0,

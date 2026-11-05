@@ -1,6 +1,7 @@
 package org.icannt.netherendingores.common.entity;
 
 import org.icannt.netherendingores.common.NetherOreMechanics;
+import org.icannt.netherendingores.config.NeoConfig;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -65,7 +66,9 @@ public class ArmedNetherOreEntity extends Entity {
             return;
         }
 
-        if (this.level().getDifficulty() == Difficulty.PEACEFUL) {
+        if (this.level().getDifficulty() == Difficulty.PEACEFUL
+                || !NeoConfig.HAZARDS_ENABLED.get()
+                || !NeoConfig.EXPLODE_ORES.get()) {
             this.discard();
             return;
         }

@@ -76,6 +76,7 @@ def replaceProperties = [
         mod_id                 : mod_id,
         mod_name               : mod_name,
         mod_version            : mod_version,
+        curseforge_project_id  : curseforge_project_id,
         mod_authors            : mod_authors,
         mod_description        : mod_description,
         mod_license            : mod_license,

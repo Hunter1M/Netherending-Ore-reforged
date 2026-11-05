@@ -1,7 +1,11 @@
 package org.icannt.netherendingores;
 
+import org.icannt.netherendingores.config.NeoConfig;
+
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.config.ModConfig;
 
 @Mod(NetherendingOres.MOD_ID)
 public class NetherendingOres {
@@ -9,8 +13,9 @@ public class NetherendingOres {
     public static final String MOD_ID = "explodingnetherores";
     public static final String MOD_NAME = "Exploding Nether Ores Reforged";
 
-    public NetherendingOres(IEventBus modEventBus) {
+    public NetherendingOres(IEventBus modEventBus, ModContainer modContainer) {
         Registration.init(modEventBus);
+        modContainer.registerConfig(ModConfig.Type.COMMON, NeoConfig.SPEC);
     }
 
 }

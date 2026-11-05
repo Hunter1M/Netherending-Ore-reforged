@@ -5,7 +5,8 @@
       "thermal",
       "thermal_foundation",
       "thermalfoundation",
-      "immersiveengineering"
+      "immersiveengineering",
+      "nuclearcraft"
     ],
     "ore": {
       "discard_chance_on_air_exposure": 0.0,

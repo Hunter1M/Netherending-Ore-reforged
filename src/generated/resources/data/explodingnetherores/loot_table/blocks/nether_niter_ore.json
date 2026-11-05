@@ -91,6 +91,64 @@
                         }
                       ],
                       "name": "c:dusts/niter"
+                    },
+                    {
+                      "type": "minecraft:tag",
+                      "conditions": [
+                        {
+                          "condition": "explodingnetherores:tag_not_empty",
+                          "tag": "c:dusts/saltpeter"
+                        }
+                      ],
+                      "expand": true,
+                      "functions": [
+                        {
+                          "add": false,
+                          "count": 1.0,
+                          "function": "minecraft:set_count"
+                        },
+                        {
+                          "enchantment": "minecraft:fortune",
+                          "formula": "minecraft:uniform_bonus_count",
+                          "function": "minecraft:apply_bonus",
+                          "parameters": {
+                            "bonusMultiplier": 1
+                          }
+                        },
+                        {
+                          "function": "minecraft:explosion_decay"
+                        }
+                      ],
+                      "name": "c:dusts/saltpeter"
+                    },
+                    {
+                      "type": "minecraft:tag",
+                      "conditions": [
+                        {
+                          "condition": "explodingnetherores:tag_not_empty",
+                          "tag": "explodingnetherores:fallbacks/niter"
+                        }
+                      ],
+                      "expand": true,
+                      "functions": [
+                        {
+                          "add": false,
+                          "count": 1.0,
+                          "function": "minecraft:set_count"
+                        },
+                        {
+                          "enchantment": "minecraft:fortune",
+                          "formula": "minecraft:uniform_bonus_count",
+                          "function": "minecraft:apply_bonus",
+                          "parameters": {
+                            "bonusMultiplier": 1
+                          }
+                        },
+                        {
+                          "function": "minecraft:explosion_decay"
+                        }
+                      ],
+                      "name": "explodingnetherores:fallbacks/niter"
                     }
                   ],
                   "conditions": [
@@ -104,6 +162,14 @@
                         {
                           "condition": "explodingnetherores:tag_not_empty",
                           "tag": "c:dusts/niter"
+                        },
+                        {
+                          "condition": "explodingnetherores:tag_not_empty",
+                          "tag": "c:dusts/saltpeter"
+                        },
+                        {
+                          "condition": "explodingnetherores:tag_not_empty",
+                          "tag": "explodingnetherores:fallbacks/niter"
                         }
                       ]
                     }

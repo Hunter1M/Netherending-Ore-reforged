@@ -1,3 +1,5 @@
+# Author: Hunter1M
+# CurseForge Project ID: ${curseforge_project_id}
 modLoader="javafml"
 loaderVersion="${loader_version_range}"
 license="${mod_license}"

@@ -24,7 +24,8 @@
     "tags": [
       "c:raw_materials/yellorium",
       "c:ingots/yellorium",
-      "c:ores/yellorite"
+      "c:ores/yellorite",
+      "c:ores/yellorium"
     ]
   }
 }
