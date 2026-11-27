@@ -3,16 +3,20 @@ package org.icannt.netherendingores;
 import static org.icannt.netherendingores.NetherendingOres.MOD_ID;
 
 import java.util.EnumMap;
+import java.util.List;
 import java.util.Map;
 import java.util.stream.Stream;
 
+import org.icannt.netherendingores.common.block.InfestedNetherrackBlock;
 import org.icannt.netherendingores.common.block.NeoOreBlocks;
 import org.icannt.netherendingores.common.entity.ArmedNetherOreEntity;
+import org.icannt.netherendingores.common.entity.NetherfishEntity;
 import org.icannt.netherendingores.common.item.NetherQuartzPickaxeItem;
 import org.icannt.netherendingores.common.loot.TagNotEmptyCondition;
 import org.icannt.netherendingores.worldgen.ConditionalOreFeature;
 
 import net.minecraft.core.component.DataComponentType;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.StreamCodec;
@@ -26,7 +30,9 @@ import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.ItemLore;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.DropExperienceBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.levelgen.feature.Feature;
@@ -34,6 +40,7 @@ import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.storage.loot.predicates.LootItemConditionType;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModList;
+import net.neoforged.neoforge.common.DeferredSpawnEggItem;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
@@ -81,6 +88,16 @@ public class Registration {
                     .build(MOD_ID + ":armed_nether_ore")
     );
 
+    public static final DeferredHolder<EntityType<?>, EntityType<NetherfishEntity>> NETHERFISH = ENTITY_TYPES.register(
+            "netherfish",
+            () -> EntityType.Builder.of(NetherfishEntity::new, MobCategory.MONSTER)
+                    .sized(0.4F, 0.3F)
+                    .eyeHeight(0.13F)
+                    .fireImmune()
+                    .clientTrackingRange(8)
+                    .build(MOD_ID + ":netherfish")
+    );
+
     public static final DeferredHolder<Feature<?>, ConditionalOreFeature> CONDITIONAL_ORE = FEATURES.register(
             "conditional_ore",
             ConditionalOreFeature::new
@@ -93,6 +110,18 @@ public class Registration {
             .sound(SoundType.STONE);
 
     public static final Item.Properties ITEM_PROPERTIES = new Item.Properties();
+
+    public static final DeferredBlock<Block> INFESTED_NETHERRACK = BLOCKS.register(
+            "infested_netherrack",
+            InfestedNetherrackBlock::new
+    );
+
+    public static final DeferredItem<BlockItem> INFESTED_NETHERRACK_ITEM = fromBlock(INFESTED_NETHERRACK);
+
+    public static final DeferredItem<Item> NETHERFISH_SPAWN_EGG = ITEMS.register(
+            "netherfish_spawn_egg",
+            () -> new DeferredSpawnEggItem(NETHERFISH, 0x7A1C14, 0xFF6A00, new Item.Properties())
+    );
 
     public static final DeferredBlock<Block> EXPLODING_NETHER_ORES_CREATIVE_TAB_BLOCK = BLOCKS.register(
             "exploding_nether_ores_creative_tab_block",
@@ -110,6 +139,8 @@ public class Registration {
                         for (NeoOreBlocks ore : NeoOreBlocks.values()) {
                             output.accept(ore.getItem());
                         }
+                        output.accept(INFESTED_NETHERRACK_ITEM.get());
+                        output.accept(NETHERFISH_SPAWN_EGG.get());
                         if (NETHER_QUARTZ_PICKAXE != null) {
                             output.accept(NETHER_QUARTZ_PICKAXE.get());
                         }
@@ -120,7 +151,10 @@ public class Registration {
 
     public static void init(IEventBus bus) {
         for (NeoOreBlocks ore : NeoOreBlocks.values()) {
-            final DeferredBlock<Block> block = BLOCKS.register(ore.getName(), () -> new Block(ore.getBlockProperties()));
+            final DeferredBlock<Block> block = BLOCKS.register(
+                    ore.getName(),
+                    () -> new DropExperienceBlock(ore.getExperienceDrop(), ore.getBlockProperties())
+            );
             final DeferredItem<BlockItem> item = ITEMS.register(ore.getName(), () -> new BlockItem(block.get(), ore.getItemProperties()));
 
             final TagKey<Block> blockTag = TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath(MOD_ID, ore.getName()));
@@ -134,7 +168,12 @@ public class Registration {
                 // or be placed as the real block.
                 final DeferredItem<Item> unstableItem = ITEMS.register(
                         "unstable_" + ore.getName(),
-                        () -> new Item(new Item.Properties().stacksTo(1))
+                        () -> new Item(new Item.Properties()
+                                .stacksTo(1)
+                                .component(UNSTABLE_ORE.get(), Unit.INSTANCE)
+                                .component(DataComponents.LORE, new ItemLore(List.of(
+                                        Component.translatable("item." + MOD_ID + ".unstable_ore.desc")
+                                ))))
                 );
                 UNSTABLE_ORE_ITEMS.put(ore, unstableItem);
             }

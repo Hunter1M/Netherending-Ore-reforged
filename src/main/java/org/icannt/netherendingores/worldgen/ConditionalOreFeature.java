@@ -50,7 +50,7 @@ public class ConditionalOreFeature extends Feature<ConditionalOreConfiguration> 
     }
 
     private static boolean shouldGenerate(ConditionalOreConfiguration config) {
-        if (!NeoConfig.WORLDGEN_ENABLED.get()) {
+        if (!NeoConfig.WORLDGEN_ENABLED.get() || !isCategoryEnabled(config.category())) {
             return false;
         }
         if (config.always()) {
@@ -73,6 +73,17 @@ public class ConditionalOreFeature extends Feature<ConditionalOreConfiguration> 
         }
 
         return false;
+    }
+
+    private static boolean isCategoryEnabled(String category) {
+        return switch (category) {
+            case ConditionalOreConfiguration.CATEGORY_END -> NeoConfig.END_WORLDGEN_ENABLED.get();
+            case ConditionalOreConfiguration.CATEGORY_INFESTED_NETHERRACK ->
+                    NeoConfig.NETHER_WORLDGEN_ENABLED.get()
+                            && NeoConfig.NETHERFISH_ENABLED.get()
+                            && NeoConfig.INFESTED_NETHERRACK_WORLDGEN_ENABLED.get();
+            default -> NeoConfig.NETHER_WORLDGEN_ENABLED.get();
+        };
     }
 
     private static boolean hasExternalEntry(ResourceLocation tagId) {

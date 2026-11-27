@@ -31,6 +31,7 @@ public class DataGen {
             NeoBlockTags blockTags = new NeoBlockTags(output, lookupProvider, helper);
             generator.addProvider(true, blockTags);
             generator.addProvider(true, new NeoItemTags(output, lookupProvider, blockTags.contentsGetter(), helper));
+            generator.addProvider(true, new NeoEntityTags(output, lookupProvider, helper));
             generator.addProvider(true, new LootTableProvider(
                     output,
                     Set.of(),

@@ -1,0 +1,33 @@
+{
+  "type": "explodingnetherores:conditional_ore",
+  "config": {
+    "category": "end",
+    "mods": [
+      "thermal",
+      "thermal_foundation",
+      "thermalfoundation",
+      "immersiveengineering",
+      "nuclearcraft"
+    ],
+    "ore": {
+      "discard_chance_on_air_exposure": 0.0,
+      "size": 6,
+      "targets": [
+        {
+          "state": {
+            "Name": "explodingnetherores:end_nickel_ore"
+          },
+          "target": {
+            "predicate_type": "minecraft:tag_match",
+            "tag": "c:end_stones"
+          }
+        }
+      ]
+    },
+    "tags": [
+      "c:raw_materials/nickel",
+      "c:ingots/nickel",
+      "c:ores/nickel"
+    ]
+  }
+}

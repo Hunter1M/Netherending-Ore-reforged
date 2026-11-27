@@ -24,6 +24,9 @@ public class NeoItemModels extends ItemModelProvider {
             }
         }
 
+        withExistingParent("infested_netherrack", modLoc("block/infested_netherrack"));
+        withExistingParent("netherfish_spawn_egg", mcLoc("item/template_spawn_egg"));
+
         String registryPath = Registration.EXPLODING_NETHER_ORES_CREATIVE_TAB_BLOCK.getId().getPath();
         withExistingParent(registryPath, modLoc("block/" + registryPath));
 

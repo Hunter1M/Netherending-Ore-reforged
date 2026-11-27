@@ -10,6 +10,9 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
+import net.minecraft.util.valueproviders.ConstantInt;
+import net.minecraft.util.valueproviders.IntProvider;
+import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
@@ -24,69 +27,69 @@ import net.neoforged.neoforge.registries.DeferredItem;
 
 public enum NeoOreBlocks implements IOreType {
 
-    OVERWORLD_ANCIENT_DEBRIS_ORE ("ancient_debris", "overworld", 0, 3, 30F, 1200F, Rarity.COMMON, true, new String[0], "", ""),
-    DEEPSLATE_ANCIENT_DEBRIS_ORE ("ancient_debris", "deepslate", 0, 3, 30F, 1200F, Rarity.COMMON, true, new String[0], "", ""),
-    END_ANCIENT_DEBRIS_ORE ("ancient_debris", "end", 0, 3, 30F, 1200F, Rarity.COMMON, true, new String[0], "", ""),
-    NETHER_COAL_ORE ("coal", "nether", 0, 0, 3F, 15F, Rarity.COMMON, true, new String[0], "", ""),
-    END_COAL_ORE ("coal", "end", 0, 0, 3F, 15F, Rarity.COMMON, true, new String[0], "", ""),
-    NETHER_COPPER_ORE ("copper", "nether", 0, 1, 3F, 15F, Rarity.COMMON, true, new String[0], "", ""),
-    END_COPPER_ORE ("copper", "end", 0, 1, 3F, 15F, Rarity.COMMON, true, new String[0], "", ""),
-    NETHER_DIAMOND_ORE ("diamond", "nether", 0, 2, 3F, 15F, Rarity.COMMON, true, new String[0], "", ""),
-    END_DIAMOND_ORE ("diamond", "end", 0, 2, 3F, 15F, Rarity.COMMON, true, new String[0], "", ""),
-    NETHER_EMERALD_ORE ("emerald", "nether", 0, 2, 3F, 15F, Rarity.COMMON, true, new String[0], "", ""),
-    END_EMERALD_ORE ("emerald", "end", 0, 2, 3F, 15F, Rarity.COMMON, true, new String[0], "", ""),
-    END_GOLD_ORE ("gold", "end", 0, 2, 3F, 15F, Rarity.COMMON, true, new String[0], "", ""),
-    NETHER_IRON_ORE ("iron", "nether", 0, 1, 3F, 15F, Rarity.COMMON, true, new String[0], "", ""),
-    END_IRON_ORE ("iron", "end", 0, 1, 3F, 15F, Rarity.COMMON, true, new String[0], "", ""),
-    NETHER_LAPIS_ORE ("lapis", "nether", 0, 1, 3F, 15F, Rarity.COMMON, true, new String[0], "", ""),
-    END_LAPIS_ORE ("lapis", "end", 0, 1, 3F, 15F, Rarity.COMMON, true, new String[0], "", ""),
-    OVERWORLD_QUARTZ_ORE ("quartz", "overworld", 0, 0, 3F, 15F, Rarity.COMMON, true, new String[0], "", ""),
-    DEEPSLATE_QUARTZ_ORE ("quartz", "deepslate", 0, 0, 3F, 15F, Rarity.COMMON, true, new String[0], "", ""),
-    END_QUARTZ_ORE ("quartz", "end", 0, 0, 3F, 15F, Rarity.COMMON, true, new String[0], "", ""),
-    NETHER_REDSTONE_ORE ("redstone", "nether", 0, 1, 3F, 15F, Rarity.COMMON, true, new String[0], "", ""),
-    END_REDSTONE_ORE ("redstone", "end", 0, 1, 3F, 15F, Rarity.COMMON, true, new String[0], "", ""),
-    NETHER_AMETHYST_ORE ("amethyst", "nether", 0, 2, 3F, 15F, Rarity.COMMON, false, new String[0], "gems", ""),
-    END_AMETHYST_ORE ("amethyst", "end", 0, 2, 3F, 15F, Rarity.COMMON, false, new String[0], "gems", ""),
-    NETHER_APATITE_ORE ("apatite", "nether", 0, 2, 3F, 15F, Rarity.COMMON, false, new String[0], "gems", ""),
-    END_APATITE_ORE ("apatite", "end", 0, 2, 3F, 15F, Rarity.COMMON, false, new String[0], "gems", ""),
-    NETHER_CINNABAR_ORE ("cinnabar", "nether", 0, 2, 3F, 15F, Rarity.COMMON, false, new String[0], "gems", "dusts"),
-    END_CINNABAR_ORE ("cinnabar", "end", 0, 2, 3F, 15F, Rarity.COMMON, false, new String[0], "gems", "dusts"),
-    OVERWORLD_COBALT_ORE ("cobalt", "overworld", 0, 4, 10F, 50F, Rarity.COMMON, false, new String[0], "raw_materials", "ingots"),
-    DEEPSLATE_COBALT_ORE ("cobalt", "deepslate", 0, 4, 10F, 50F, Rarity.COMMON, false, new String[0], "raw_materials", "ingots"),
-    END_COBALT_ORE ("cobalt", "end", 0, 4, 10F, 50F, Rarity.COMMON, false, new String[0], "raw_materials", "ingots"),
-    NETHER_FLUORITE_ORE ("fluorite", "nether", 0, 2, 3F, 15F, Rarity.COMMON, false, new String[0], "gems", "dusts"),
-    END_FLUORITE_ORE ("fluorite", "end", 0, 2, 3F, 15F, Rarity.COMMON, false, new String[0], "gems", "dusts"),
-    NETHER_GREEN_SAPPHIRE_ORE ("green_sapphire", "nether", 0, 2, 3F, 15F, Rarity.COMMON, false, new String[0], "gems", ""),
-    END_GREEN_SAPPHIRE_ORE ("green_sapphire", "end", 0, 2, 3F, 15F, Rarity.COMMON, false, new String[0], "gems", ""),
-    NETHER_LEAD_ORE ("lead", "nether", 0, 2, 3F, 15F, Rarity.COMMON, false, new String[0], "raw_materials", "ingots"),
-    END_LEAD_ORE ("lead", "end", 0, 2, 3F, 15F, Rarity.COMMON, false, new String[0], "raw_materials", "ingots"),
-    NETHER_NICKEL_ORE ("nickel", "nether", 0, 2, 3F, 15F, Rarity.COMMON, false, new String[0], "raw_materials", "ingots"),
-    END_NICKEL_ORE ("nickel", "end", 0, 2, 3F, 15F, Rarity.COMMON, false, new String[0], "raw_materials", "ingots"),
-    NETHER_NITER_ORE ("niter", "nether", 0, 2, 3F, 15F, Rarity.COMMON, false, new String[0], "gems", "dusts"),
-    END_NITER_ORE ("niter", "end", 0, 2, 3F, 15F, Rarity.COMMON, false, new String[0], "gems", "dusts"),
-    NETHER_OSMIUM_ORE ("osmium", "nether", 0, 0, 3F, 15F, Rarity.COMMON, false, new String[0], "raw_materials", "ingots"),
-    END_OSMIUM_ORE ("osmium", "end", 0, 0, 3F, 15F, Rarity.COMMON, false, new String[0], "raw_materials", "ingots"),
-    NETHER_RUBY_ORE ("ruby", "nether", 0, 2, 3F, 15F, Rarity.COMMON, false, new String[0], "gems", ""),
-    END_RUBY_ORE ("ruby", "end", 0, 2, 3F, 15F, Rarity.COMMON, false, new String[0], "gems", ""),
-    NETHER_SAPPHIRE_ORE ("sapphire", "nether", 0, 2, 3F, 15F, Rarity.COMMON, false, new String[0], "gems", ""),
-    END_SAPPHIRE_ORE ("sapphire", "end", 0, 2, 3F, 15F, Rarity.COMMON, false, new String[0], "gems", ""),
-    NETHER_SILVER_ORE ("silver", "nether", 4, 2, 3F, 15F, Rarity.COMMON, false, new String[0], "raw_materials", "ingots"),
-    END_SILVER_ORE ("silver", "end", 4, 2, 3F, 15F, Rarity.COMMON, false, new String[0], "raw_materials", "ingots"),
-    NETHER_SULFUR_ORE ("sulfur", "nether", 0, 2, 3F, 15F, Rarity.COMMON, false, new String[0], "gems", "dusts"),
-    END_SULFUR_ORE ("sulfur", "end", 0, 2, 3F, 15F, Rarity.COMMON, false, new String[0], "gems", "dusts"),
-    NETHER_TESLATITE_ORE ("teslatite", "nether", 0, 2, 3F, 15F, Rarity.COMMON, false, new String[0], "dusts", ""),
-    END_TESLATITE_ORE ("teslatite", "end", 0, 2, 3F, 15F, Rarity.COMMON, false, new String[0], "dusts", ""),
-    NETHER_TIN_ORE ("tin", "nether", 0, 1, 3F, 15F, Rarity.COMMON, false, new String[0], "raw_materials", "ingots"),
-    END_TIN_ORE ("tin", "end", 0, 1, 3F, 15F, Rarity.COMMON, false, new String[0], "raw_materials", "ingots"),
-    NETHER_TUNGSTEN_ORE ("tungsten", "nether", 0, 2, 3F, 15F, Rarity.COMMON, false, new String[0], "raw_materials", "ingots"),
-    END_TUNGSTEN_ORE ("tungsten", "end", 0, 2, 3F, 15F, Rarity.COMMON, false, new String[0], "raw_materials", "ingots"),
-    NETHER_URANIUM_ORE ("uranium", "nether", 0, 2, 4F, 30F, Rarity.COMMON, false, new String[0], "raw_materials", "ingots"),
-    END_URANIUM_ORE ("uranium", "end", 0, 2, 4F, 30F, Rarity.COMMON, false, new String[0], "raw_materials", "ingots"),
-    DEEPSLATE_YELLORITE_ORE ("yellorite", "deepslate", 0, 0, 2F, 10F, Rarity.COMMON, false, new String[] {"yellorium"}, "raw_materials", "ingots"),
-    NETHER_YELLORITE_ORE ("yellorite", "nether", 0, 0, 2F, 10F, Rarity.COMMON, false, new String[] {"yellorium"}, "raw_materials", "ingots"),
-    END_YELLORITE_ORE ("yellorite", "end", 0, 0, 2F, 10F, Rarity.COMMON, false, new String[] {"yellorium"}, "raw_materials", "ingots"),
-    NETHER_ZINC_ORE ("zinc", "nether", 0, 1, 3F, 15F, Rarity.COMMON, false, new String[0], "raw_materials", "ingots"),
-    END_ZINC_ORE ("zinc", "end", 0, 1, 3F, 15F, Rarity.COMMON, false, new String[0], "raw_materials", "ingots");
+    OVERWORLD_ANCIENT_DEBRIS_ORE ("ancient_debris", "overworld", 0, 3, 30F, 1200F, Rarity.COMMON, true, "", ""),
+    DEEPSLATE_ANCIENT_DEBRIS_ORE ("ancient_debris", "deepslate", 0, 3, 30F, 1200F, Rarity.COMMON, true, "", ""),
+    END_ANCIENT_DEBRIS_ORE ("ancient_debris", "end", 0, 3, 30F, 1200F, Rarity.COMMON, true, "", ""),
+    NETHER_COAL_ORE ("coal", "nether", 0, 0, 3F, 15F, Rarity.COMMON, true, "", ""),
+    END_COAL_ORE ("coal", "end", 0, 0, 3F, 15F, Rarity.COMMON, true, "", ""),
+    NETHER_COPPER_ORE ("copper", "nether", 0, 1, 3F, 15F, Rarity.COMMON, true, "", ""),
+    END_COPPER_ORE ("copper", "end", 0, 1, 3F, 15F, Rarity.COMMON, true, "", ""),
+    NETHER_DIAMOND_ORE ("diamond", "nether", 0, 2, 3F, 15F, Rarity.COMMON, true, "", ""),
+    END_DIAMOND_ORE ("diamond", "end", 0, 2, 3F, 15F, Rarity.COMMON, true, "", ""),
+    NETHER_EMERALD_ORE ("emerald", "nether", 0, 2, 3F, 15F, Rarity.COMMON, true, "", ""),
+    END_EMERALD_ORE ("emerald", "end", 0, 2, 3F, 15F, Rarity.COMMON, true, "", ""),
+    END_GOLD_ORE ("gold", "end", 0, 2, 3F, 15F, Rarity.COMMON, true, "", ""),
+    NETHER_IRON_ORE ("iron", "nether", 0, 1, 3F, 15F, Rarity.COMMON, true, "", ""),
+    END_IRON_ORE ("iron", "end", 0, 1, 3F, 15F, Rarity.COMMON, true, "", ""),
+    NETHER_LAPIS_ORE ("lapis", "nether", 0, 1, 3F, 15F, Rarity.COMMON, true, "", ""),
+    END_LAPIS_ORE ("lapis", "end", 0, 1, 3F, 15F, Rarity.COMMON, true, "", ""),
+    OVERWORLD_QUARTZ_ORE ("quartz", "overworld", 0, 0, 3F, 15F, Rarity.COMMON, true, "", ""),
+    DEEPSLATE_QUARTZ_ORE ("quartz", "deepslate", 0, 0, 3F, 15F, Rarity.COMMON, true, "", ""),
+    END_QUARTZ_ORE ("quartz", "end", 0, 0, 3F, 15F, Rarity.COMMON, true, "", ""),
+    NETHER_REDSTONE_ORE ("redstone", "nether", 0, 2, 3F, 15F, Rarity.COMMON, true, "", ""),
+    END_REDSTONE_ORE ("redstone", "end", 0, 2, 3F, 15F, Rarity.COMMON, true, "", ""),
+    NETHER_AMETHYST_ORE ("amethyst", "nether", 0, 2, 3F, 15F, Rarity.COMMON, false, "gems", ""),
+    END_AMETHYST_ORE ("amethyst", "end", 0, 2, 3F, 15F, Rarity.COMMON, false, "gems", ""),
+    NETHER_APATITE_ORE ("apatite", "nether", 0, 2, 3F, 15F, Rarity.COMMON, false, "gems", ""),
+    END_APATITE_ORE ("apatite", "end", 0, 2, 3F, 15F, Rarity.COMMON, false, "gems", ""),
+    NETHER_CINNABAR_ORE ("cinnabar", "nether", 0, 2, 3F, 15F, Rarity.COMMON, false, "gems", "dusts"),
+    END_CINNABAR_ORE ("cinnabar", "end", 0, 2, 3F, 15F, Rarity.COMMON, false, "gems", "dusts"),
+    OVERWORLD_COBALT_ORE ("cobalt", "overworld", 0, 4, 10F, 50F, Rarity.COMMON, false, "raw_materials", "ingots"),
+    DEEPSLATE_COBALT_ORE ("cobalt", "deepslate", 0, 4, 10F, 50F, Rarity.COMMON, false, "raw_materials", "ingots"),
+    END_COBALT_ORE ("cobalt", "end", 0, 4, 10F, 50F, Rarity.COMMON, false, "raw_materials", "ingots"),
+    NETHER_FLUORITE_ORE ("fluorite", "nether", 0, 2, 3F, 15F, Rarity.COMMON, false, "gems", "dusts"),
+    END_FLUORITE_ORE ("fluorite", "end", 0, 2, 3F, 15F, Rarity.COMMON, false, "gems", "dusts"),
+    NETHER_GREEN_SAPPHIRE_ORE ("green_sapphire", "nether", 0, 2, 3F, 15F, Rarity.COMMON, false, "gems", ""),
+    END_GREEN_SAPPHIRE_ORE ("green_sapphire", "end", 0, 2, 3F, 15F, Rarity.COMMON, false, "gems", ""),
+    NETHER_LEAD_ORE ("lead", "nether", 0, 2, 3F, 15F, Rarity.COMMON, false, "raw_materials", "ingots"),
+    END_LEAD_ORE ("lead", "end", 0, 2, 3F, 15F, Rarity.COMMON, false, "raw_materials", "ingots"),
+    NETHER_NICKEL_ORE ("nickel", "nether", 0, 2, 3F, 15F, Rarity.COMMON, false, "raw_materials", "ingots"),
+    END_NICKEL_ORE ("nickel", "end", 0, 2, 3F, 15F, Rarity.COMMON, false, "raw_materials", "ingots"),
+    NETHER_NITER_ORE ("niter", "nether", 0, 2, 3F, 15F, Rarity.COMMON, false, "gems", "dusts"),
+    END_NITER_ORE ("niter", "end", 0, 2, 3F, 15F, Rarity.COMMON, false, "gems", "dusts"),
+    NETHER_OSMIUM_ORE ("osmium", "nether", 0, 0, 3F, 15F, Rarity.COMMON, false, "raw_materials", "ingots"),
+    END_OSMIUM_ORE ("osmium", "end", 0, 0, 3F, 15F, Rarity.COMMON, false, "raw_materials", "ingots"),
+    NETHER_RUBY_ORE ("ruby", "nether", 0, 2, 3F, 15F, Rarity.COMMON, false, "gems", ""),
+    END_RUBY_ORE ("ruby", "end", 0, 2, 3F, 15F, Rarity.COMMON, false, "gems", ""),
+    NETHER_SAPPHIRE_ORE ("sapphire", "nether", 0, 2, 3F, 15F, Rarity.COMMON, false, "gems", ""),
+    END_SAPPHIRE_ORE ("sapphire", "end", 0, 2, 3F, 15F, Rarity.COMMON, false, "gems", ""),
+    NETHER_SILVER_ORE ("silver", "nether", 4, 2, 3F, 15F, Rarity.COMMON, false, "raw_materials", "ingots"),
+    END_SILVER_ORE ("silver", "end", 4, 2, 3F, 15F, Rarity.COMMON, false, "raw_materials", "ingots"),
+    NETHER_SULFUR_ORE ("sulfur", "nether", 0, 2, 3F, 15F, Rarity.COMMON, false, "gems", "dusts"),
+    END_SULFUR_ORE ("sulfur", "end", 0, 2, 3F, 15F, Rarity.COMMON, false, "gems", "dusts"),
+    NETHER_TESLATITE_ORE ("teslatite", "nether", 0, 2, 3F, 15F, Rarity.COMMON, false, "dusts", ""),
+    END_TESLATITE_ORE ("teslatite", "end", 0, 2, 3F, 15F, Rarity.COMMON, false, "dusts", ""),
+    NETHER_TIN_ORE ("tin", "nether", 0, 1, 3F, 15F, Rarity.COMMON, false, "raw_materials", "ingots"),
+    END_TIN_ORE ("tin", "end", 0, 1, 3F, 15F, Rarity.COMMON, false, "raw_materials", "ingots"),
+    NETHER_TUNGSTEN_ORE ("tungsten", "nether", 0, 2, 3F, 15F, Rarity.COMMON, false, "raw_materials", "ingots"),
+    END_TUNGSTEN_ORE ("tungsten", "end", 0, 2, 3F, 15F, Rarity.COMMON, false, "raw_materials", "ingots"),
+    NETHER_URANIUM_ORE ("uranium", "nether", 0, 2, 4F, 30F, Rarity.COMMON, false, "raw_materials", "ingots"),
+    END_URANIUM_ORE ("uranium", "end", 0, 2, 4F, 30F, Rarity.COMMON, false, "raw_materials", "ingots"),
+    DEEPSLATE_YELLORITE_ORE ("yellorite", "deepslate", 0, 0, 2F, 10F, Rarity.COMMON, false, "raw_materials", "ingots"),
+    NETHER_YELLORITE_ORE ("yellorite", "nether", 0, 0, 2F, 10F, Rarity.COMMON, false, "raw_materials", "ingots"),
+    END_YELLORITE_ORE ("yellorite", "end", 0, 0, 2F, 10F, Rarity.COMMON, false, "raw_materials", "ingots"),
+    NETHER_ZINC_ORE ("zinc", "nether", 0, 1, 3F, 15F, Rarity.COMMON, false, "raw_materials", "ingots"),
+    END_ZINC_ORE ("zinc", "end", 0, 1, 3F, 15F, Rarity.COMMON, false, "raw_materials", "ingots");
 
     private static final String COMMON_NAMESPACE = "c";
 
@@ -98,7 +101,6 @@ public enum NeoOreBlocks implements IOreType {
     private final float resistance;
     private final Rarity rarity;
     private final boolean isVanilla;
-    private final String[] oreAltType;
     private final String itemTagMaterial;
     private final String itemTagAltMaterial;
 
@@ -145,7 +147,7 @@ public enum NeoOreBlocks implements IOreType {
 
     NeoOreBlocks(final String name, final String oreBaseType,
                  int lightLevel, int harvestLevel, float hardness, float resistance, Rarity rarity,
-                 boolean isVanilla, String[] oreAltType, String itemTagMaterial, final String itemTagAltMaterial) {
+                 boolean isVanilla, String itemTagMaterial, final String itemTagAltMaterial) {
 
         this.name = name;
         this.oreBaseType = oreBaseType;
@@ -157,7 +159,6 @@ public enum NeoOreBlocks implements IOreType {
         this.rarity = rarity;
 
         this.isVanilla = isVanilla;
-        this.oreAltType = oreAltType;
         this.itemTagMaterial = itemTagMaterial;
         this.itemTagAltMaterial = itemTagAltMaterial;
     }
@@ -203,8 +204,8 @@ public enum NeoOreBlocks implements IOreType {
         return "nether".equals(this.oreBaseType);
     }
 
-    private String[] getOreAltType() {
-        return this.oreAltType;
+    public boolean isEnd() {
+        return "end".equals(this.oreBaseType);
     }
 
     private String getItemTagMaterial() {
@@ -213,6 +214,19 @@ public enum NeoOreBlocks implements IOreType {
 
     private String getItemTagAltMaterial() {
         return this.itemTagAltMaterial;
+    }
+
+    public IntProvider getExperienceDrop() {
+        return switch (getOreType()) {
+            case "coal" -> UniformInt.of(0, 2);
+            case "diamond", "emerald" -> UniformInt.of(3, 7);
+            case "lapis", "quartz" -> UniformInt.of(2, 5);
+            case "redstone" -> UniformInt.of(1, 5);
+            case "copper", "gold", "iron", "ancient_debris" -> ConstantInt.of(0);
+            default -> ("gems".equals(getItemTagMaterial()) || "dusts".equals(getItemTagMaterial()))
+                    ? UniformInt.of(2, 5)
+                    : ConstantInt.of(0);
+        };
     }
 
     public TagKey<Block> getToolNeeded() {

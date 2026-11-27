@@ -3,10 +3,7 @@
   "config": {
     "mods": [
       "create",
-      "nuclearcraft",
-      "thermal",
-      "thermal_foundation",
-      "thermalfoundation"
+      "nuclearcraft"
     ],
     "ore": {
       "discard_chance_on_air_exposure": 0.0,

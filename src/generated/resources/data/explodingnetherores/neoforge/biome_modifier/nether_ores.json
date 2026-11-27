@@ -27,7 +27,8 @@
     "explodingnetherores:nether_niter_ore",
     "explodingnetherores:nether_sulfur_ore",
     "explodingnetherores:nether_teslatite_ore",
-    "explodingnetherores:nether_tungsten_ore"
+    "explodingnetherores:nether_tungsten_ore",
+    "explodingnetherores:infested_netherrack"
   ],
   "step": "underground_ores"
 }

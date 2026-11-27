@@ -15,6 +15,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.storage.loot.entries.AlternativesEntry;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.entries.LootPoolEntryContainer;
@@ -64,6 +65,7 @@ public class NeoLootTables extends BlockLootSubProvider {
             }
         }
 
+        add(Registration.INFESTED_NETHERRACK.get(), createSilkTouchOnlyTable(Blocks.NETHERRACK));
         dropSelf(Registration.EXPLODING_NETHER_ORES_CREATIVE_TAB_BLOCK.get());
     }
 
@@ -73,6 +75,7 @@ public class NeoLootTables extends BlockLootSubProvider {
 
         // Match vanilla drop counts and fortune formulas for vanilla materials.
         return switch (ore.getOreType()) {
+            case "ancient_debris" -> applyExplosionDecay(block, LootItem.lootTableItem(item));
             case "copper" -> applyExplosionDecay(block, LootItem.lootTableItem(item)
                     .apply(SetItemCountFunction.setCount(UniformGenerator.between(2.0F, 5.0F)))
                     .apply(ApplyBonusCount.addOreBonusCount(fortune())));

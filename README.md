@@ -11,9 +11,11 @@ The internal mod ID is now `explodingnetherores`. Worlds, datapacks, and configs
 This branch targets **Minecraft 1.21.1** with **NeoForge 21.1.259 or newer within the 21.1.x line** and **Java 21**. It is built against 21.1.259 so it remains compatible with every 21.1.x release from that version onward (including the latest 21.1.265).
 
 ### Ore Generation
-Native Nether worldgen is included. All Nether ores target the `c:netherracks` block tag and are added to the `c:is_nether` biome tag in the `underground_ores` generation step.
+Native Nether and End worldgen are included.
+- **Nether:** All 26 Nether ores (plus Infested Netherrack) target the `c:netherracks` block tag and are added to the `c:is_nether` biome tag in the `underground_ores` generation step.
+- **End:** All 30 End ores (including very rare buried End Ancient Debris with air-exposed blocks discarded) target the `c:end_stones` block tag and are added to the `c:is_end` biome tag in the `underground_ores` generation step.
 
-The biome tag is important for compatibility: `c:is_nether` includes `minecraft:is_nether`, so Nether biomes added by Biomes O' Plenty and other mods receive these ores without hard dependencies. Mods that add netherrack variants can also opt into the `c:netherracks` block tag to have ores replace those variants.
+The biome tags are important for compatibility: `c:is_nether` includes `minecraft:is_nether` and `c:is_end` includes `minecraft:is_end`, so modded Nether and End biomes receive these ores without hard dependencies. Mods that add netherrack or end stone variants can opt into `c:netherracks` or `c:end_stones` to have ores replace those variants.
 
 Default placement values:
 
@@ -57,9 +59,9 @@ Only the vanilla-material ores (coal, copper, diamond, emerald, iron, lapis, red
 | Nether Lead | Mekanism, NuclearCraft, Electrodynamics, IC2 / IC2 Classic / IC2: Nostalgia, Thermal Foundation, Immersive Engineering |
 | Nether Silver | NuclearCraft, Electrodynamics, IC2 Classic / IC2: Nostalgia, Thermal Foundation, Immersive Engineering, Project Red Exploration |
 | Nether Nickel | Thermal Foundation, Immersive Engineering, NuclearCraft |
-| Nether Osmium | Mekanism, NuclearCraft |
+| Nether Osmium | Mekanism |
 | Nether Uranium | Mekanism, NuclearCraft, Electrodynamics, IC2 / IC2 Classic / IC2: Nostalgia, Extreme Reactors, Immersive Engineering |
-| Nether Zinc | Create, NuclearCraft, Thermal Foundation |
+| Nether Zinc | Create, NuclearCraft |
 | Nether Yellorite | Extreme Reactors (Big Reactors) |
 | Nether Apatite | Thermal Foundation, Forestry |
 | Nether Cinnabar | Thermal Foundation, Thaumcraft |
@@ -67,7 +69,7 @@ Only the vanilla-material ores (coal, copper, diamond, emerald, iron, lapis, red
 | Nether Niter | Electrodynamics, Thermal Foundation, Immersive Engineering |
 | Nether Sulfur | Mekanism, NuclearCraft, Electrodynamics, Thermal Foundation, Immersive Engineering |
 | Nether Ruby / Sapphire / Green Sapphire | Project Red |
-| Nether Tungsten | NuclearCraft |
+| Nether Tungsten | Tag-only; enabled when a mod supplies tungsten tags |
 | Nether Teslatite | BluePower, or any other mod supplying teslatite |
 | Nether Amethyst | Tag-only; only when another mod adds an amethyst ore |
 
@@ -83,7 +85,7 @@ Vanilla-material ores match vanilla drop counts: copper drops 2-5 raw copper, la
 
 Ancient Debris variants use vanilla hardness, blast resistance, diamond-pickaxe requirement, sound, and map color. They still drop netherite scrap directly, and silk-touched Ancient Debris can also be smelted or blasted into scrap.
 
-Only Nether ores have native generation. The Overworld and End ores are available for datapacks or worldgen mods to place.
+Only Nether and End ores have native generation. The Overworld and Deepslate ores are available for datapacks or worldgen mods to place.
 
 ### Drops and Tags
 Ores are added to the `c:ores` block/item tags, their material-specific `c:ores/<material>` tags, the matching `c:ores_in_ground/<stone|deepslate|netherrack>` tags, `c:ore_rates/dense` or `c:ore_rates/singular`, and a per-ore tag (`explodingnetherores:<ore>`).
@@ -113,9 +115,10 @@ Nether ores use the classic risk/reward mechanics. Silk Touch disables both expl
 - On Normal and Hard, explosions can prime further ores, producing chain reactions. On Easy, only the initial mining roll can prime ores.
 - Nether ores use the classic low blast resistance so an explosion can destroy them and feed the next link in the chain.
 - Switching the difficulty to Peaceful also defuses any armed ores.
+- **Netherfish & Infested Netherrack:** Mining a Nether ore without Silk Touch has a configurable chance (default 7.5%, halved by a Nether Quartz Pickaxe) to spawn a fire-immune Netherfish whose melee hits briefly ignite the target. Infested Netherrack also generates naturally across `#c:is_nether`, releases a Netherfish when mined without Silk Touch (or drops plain Netherrack with Silk Touch), wakes nearby Infested Netherrack when hurt, and allows idle Netherfish to burrow back into Netherrack.
 - Some Nether ore textures intentionally blend into netherrack and are hard to spot.
 
-Hazard values are configurable in `config/explodingnetherores-common.toml`: the master hazard/worldgen switches, anger ranges, explosion chances/power, chain reactions, and unstable drops.
+Hazard and worldgen values are configurable in `config/explodingnetherores-common.toml`: master switches (`worldgenEnabled`, `netherWorldgenEnabled`, `endWorldgenEnabled`, `hazardsEnabled`), anger ranges, explosion chances/power, chain reactions, unstable drops, and Netherfish settings (`netherfishEnabled`, `infestedNetherrackWorldgenEnabled`, `netherfishOreSpawnChance`, `netherfishIgniteSeconds`).
 
 ### Recipes
 Silk-touched vanilla-material ores can be smelted or blasted into their vanilla products: iron, gold, and copper ingots, quartz, and netherite scrap. Modded-material ores are left to the installed mod's own ore-processing recipes, which normally use the `c:ores/<material>` tags.

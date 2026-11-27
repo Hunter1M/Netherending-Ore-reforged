@@ -1,0 +1,33 @@
+{
+  "type": "explodingnetherores:conditional_ore",
+  "config": {
+    "category": "end",
+    "mods": [
+      "mekanism",
+      "nuclearcraft",
+      "electrodynamics"
+    ],
+    "ore": {
+      "discard_chance_on_air_exposure": 0.0,
+      "size": 4,
+      "targets": [
+        {
+          "state": {
+            "Name": "explodingnetherores:end_fluorite_ore"
+          },
+          "target": {
+            "predicate_type": "minecraft:tag_match",
+            "tag": "c:end_stones"
+          }
+        }
+      ]
+    },
+    "tags": [
+      "c:gems/fluorite",
+      "c:dusts/fluorite",
+      "c:raw_materials/fluorite",
+      "explodingnetherores:fallbacks/fluorite",
+      "c:ores/fluorite"
+    ]
+  }
+}

@@ -2,8 +2,7 @@
   "type": "explodingnetherores:conditional_ore",
   "config": {
     "mods": [
-      "mekanism",
-      "nuclearcraft"
+      "mekanism"
     ],
     "ore": {
       "discard_chance_on_air_exposure": 0.0,

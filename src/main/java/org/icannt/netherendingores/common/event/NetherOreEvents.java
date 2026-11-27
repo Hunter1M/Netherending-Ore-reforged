@@ -12,14 +12,18 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.entity.monster.ZombifiedPiglin;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Explosion;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.common.util.FakePlayer;
-import net.neoforged.neoforge.common.util.TriState;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
-import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.level.BlockDropsEvent;
+import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.event.level.ExplosionEvent;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
@@ -31,6 +35,39 @@ public final class NetherOreEvents {
     private static Difficulty lastDifficulty;
 
     private NetherOreEvents() {
+    }
+
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void onBlockBreak(BlockEvent.BreakEvent event) {
+        if (!(event.getLevel() instanceof ServerLevel level)) {
+            return;
+        }
+        if (!NetherOreMechanics.isNetherOre(event.getState())) {
+            return;
+        }
+        if (!(event.getPlayer() instanceof ServerPlayer player) || !isRealSurvivalPlayer(player)) {
+            return;
+        }
+
+        ItemStack tool = player.getMainHandItem();
+        if (NetherOreMechanics.hasSilkTouch(level, tool)) {
+            return;
+        }
+
+        BlockPos pos = event.getPos();
+        // The Nether Quartz Pickaxe (ours or AE2's) is a safer tool.
+        float hazardMultiplier = NetherOreMechanics.isNetherQuartzPickaxe(tool) ? 0.5F : 1.0F;
+
+        int angered = NetherOreMechanics.angerPiglins(level, pos, player, hazardMultiplier);
+        if (angered > 0) {
+            NeoLog.info("Angered " + angered + " Zombified Piglins after mining "
+                    + event.getState().getBlock().getName().getString() + " at " + pos.toShortString());
+        }
+
+        // Machines and automation often break blocks through fake players.
+        // Only a real survival player should start the mining hazards.
+        NetherOreMechanics.armNearbyOres(level, pos, hazardMultiplier);
+        NetherOreMechanics.trySpawnNetherfish(level, pos, hazardMultiplier);
     }
 
     @SubscribeEvent
@@ -53,28 +90,6 @@ public final class NetherOreEvents {
                 // convincing fake that cannot be used.
                 NetherOreMechanics.replaceWithUnstableDrops(event);
             }
-        }
-
-        // Silk Touch completely avoids the usual Nether ore hazards.
-        if (silkTouch) {
-            return;
-        }
-
-        ServerPlayer player = event.getBreaker() instanceof ServerPlayer serverPlayer
-                && isRealSurvivalPlayer(serverPlayer) ? serverPlayer : null;
-        if (player != null) {
-            // The Nether Quartz Pickaxe (ours or AE2's) is a safer tool.
-            float hazardMultiplier = NetherOreMechanics.isNetherQuartzPickaxe(event.getTool()) ? 0.5F : 1.0F;
-
-            int angered = NetherOreMechanics.angerPiglins(level, pos, player, hazardMultiplier);
-            if (angered > 0) {
-                NeoLog.info("Angered " + angered + " Zombified Piglins after mining "
-                        + event.getState().getBlock().getName().getString() + " at " + pos.toShortString());
-            }
-
-            // Machines and automation often break blocks through fake players.
-            // Only a real survival player should start the mining hazards.
-            NetherOreMechanics.armNearbyOres(level, pos, hazardMultiplier);
         }
     }
 
@@ -112,14 +127,29 @@ public final class NetherOreEvents {
         // across chunk unloads or world sessions; otherwise a player can be
         // attacked by Piglins long after the ore was mined. Only anger marked
         // as ore-caused is cleared so vanilla anger remains intact.
-        if (NetherOreMechanics.hasOreAnger((ServerLevel) event.getLevel(), piglin)) {
+        if (NetherOreMechanics.hasOreAnger(piglin)) {
             NetherOreMechanics.clearPiglinAnger(piglin);
+        }
+    }
+
+    @SubscribeEvent
+    public static void onLivingDamage(LivingDamageEvent.Post event) {
+        if (event.getEntity() instanceof ZombifiedPiglin piglin
+                && event.getSource().getEntity() instanceof Player) {
+            // Once a player directly attacks the Piglin, vanilla anger takes over.
+            NetherOreMechanics.clearOreAnger(piglin);
         }
     }
 
     @SubscribeEvent
     public static void onExplosionDetonate(ExplosionEvent.Detonate event) {
         if (!(event.getLevel() instanceof ServerLevel level)) {
+            return;
+        }
+
+        Explosion.BlockInteraction interaction = event.getExplosion().getBlockInteraction();
+        if (interaction != Explosion.BlockInteraction.DESTROY
+                && interaction != Explosion.BlockInteraction.DESTROY_WITH_DECAY) {
             return;
         }
 
@@ -154,14 +184,5 @@ public final class NetherOreEvents {
     public static void onServerStopped(ServerStoppedEvent event) {
         trackedServer = null;
         lastDifficulty = null;
-    }
-
-    @SubscribeEvent
-    public static void onRightClickBlock(PlayerInteractEvent.RightClickBlock event) {
-        if (NetherOreMechanics.isUnstable(event.getItemStack())) {
-            event.setUseBlock(TriState.FALSE);
-            event.setUseItem(TriState.FALSE);
-            event.setCanceled(true);
-        }
     }
 }

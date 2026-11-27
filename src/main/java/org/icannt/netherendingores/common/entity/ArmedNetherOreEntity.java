@@ -13,6 +13,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.Explosion;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.material.PushReaction;
 
 /**
  * Invisible timer entity used by Nether ores. The entity is spawned next to a
@@ -117,6 +118,11 @@ public class ArmedNetherOreEntity extends Entity {
     @Override
     public boolean isPushable() {
         return false;
+    }
+
+    @Override
+    public PushReaction getPistonPushReaction() {
+        return PushReaction.IGNORE;
     }
 
     @Override

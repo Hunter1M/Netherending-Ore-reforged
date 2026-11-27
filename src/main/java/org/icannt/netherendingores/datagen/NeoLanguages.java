@@ -32,6 +32,10 @@ public class NeoLanguages extends LanguageProvider {
             }
         }
 
+        add(Registration.INFESTED_NETHERRACK.get(), "Infested Netherrack");
+        add(Registration.NETHERFISH.get(), "Netherfish");
+        add(Registration.NETHERFISH_SPAWN_EGG.get(), "Netherfish Spawn Egg");
+
         add(Registration.EXPLODING_NETHER_ORES_CREATIVE_TAB_BLOCK.get(),
                 NeoString.toTitleSpaced(Registration.EXPLODING_NETHER_ORES_CREATIVE_TAB_BLOCK.getId().getPath()));
 

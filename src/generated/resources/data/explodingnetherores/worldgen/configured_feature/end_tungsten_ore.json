@@ -1,0 +1,26 @@
+{
+  "type": "explodingnetherores:conditional_ore",
+  "config": {
+    "category": "end",
+    "ore": {
+      "discard_chance_on_air_exposure": 0.0,
+      "size": 4,
+      "targets": [
+        {
+          "state": {
+            "Name": "explodingnetherores:end_tungsten_ore"
+          },
+          "target": {
+            "predicate_type": "minecraft:tag_match",
+            "tag": "c:end_stones"
+          }
+        }
+      ]
+    },
+    "tags": [
+      "c:raw_materials/tungsten",
+      "c:ingots/tungsten",
+      "c:ores/tungsten"
+    ]
+  }
+}

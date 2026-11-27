@@ -33,6 +33,10 @@ public class NeoItemTags extends ItemTagsProvider {
         for (NeoOreBlocks ore : NeoOreBlocks.values()) {
             tag(Tags.Items.ORES).add(ore.getItem());
             tag(ore.getOreItemTag()).add(ore.getItem());
+            for (String alias : ore.getOreAliases()) {
+                tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "ores/" + alias)))
+                        .add(ore.getItem());
+            }
             tag(ore.getItemTagKey()).add(ore.getItem());
             tag(ore.isDenseOre() ? Tags.Items.ORE_RATES_DENSE : Tags.Items.ORE_RATES_SINGULAR)
                     .add(ore.getItem());

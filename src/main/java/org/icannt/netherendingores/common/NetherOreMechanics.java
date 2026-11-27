@@ -2,27 +2,27 @@ package org.icannt.netherendingores.common;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 
 import org.icannt.netherendingores.NetherendingOres;
 import org.icannt.netherendingores.Registration;
+import org.icannt.netherendingores.common.block.InfestedNetherrackBlock;
 import org.icannt.netherendingores.common.block.NeoOreBlocks;
 import org.icannt.netherendingores.common.entity.ArmedNetherOreEntity;
+import org.icannt.netherendingores.common.entity.NetherfishEntity;
 import org.icannt.netherendingores.config.NeoConfig;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.Unit;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -32,7 +32,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.component.ItemLore;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.Block;
@@ -48,7 +47,7 @@ public final class NetherOreMechanics {
 
     private static final DifficultySettings PEACEFUL_SETTINGS = new DifficultySettings(0, 0.0F, 0.0F, false);
     private static final String ORE_ANGER_TARGET = NetherendingOres.MOD_ID + ":ore_anger_target";
-    private static final String ORE_ANGER_EXPIRES = NetherendingOres.MOD_ID + ":ore_anger_expires";
+    private static final String LEGACY_ORE_ANGER_EXPIRES = NetherendingOres.MOD_ID + ":ore_anger_expires";
 
     private NetherOreMechanics() {
     }
@@ -138,12 +137,15 @@ public final class NetherOreMechanics {
         AABB area = new AABB(pos).inflate(angerRange);
         List<ZombifiedPiglin> piglins = level.getEntitiesOfClass(ZombifiedPiglin.class, area, ZombifiedPiglin::isAlive);
         for (ZombifiedPiglin piglin : piglins) {
+            boolean alreadyVanillaAngry = piglin.isAngry() && !hasOreAnger(piglin);
             piglin.setPersistentAngerTarget(player.getUUID());
             piglin.startPersistentAngerTimer();
             piglin.setTarget(player);
             piglin.setLastHurtByMob(player);
             piglin.setLastHurtByPlayer(player);
-            markOreAnger(level, piglin, player);
+            if (!alreadyVanillaAngry) {
+                markOreAnger(piglin, player);
+            }
         }
         return piglins.size();
     }
@@ -159,15 +161,12 @@ public final class NetherOreMechanics {
             return;
         }
 
+        UUID playerId = player.getUUID();
         for (ServerLevel level : server.getAllLevels()) {
             List<Entity> entities = new ArrayList<>();
             level.getAllEntities().forEach(entities::add);
             for (Entity entity : entities) {
-                if (entity instanceof ZombifiedPiglin piglin
-                        && hasOreAnger(level, piglin)
-                        && (player.getUUID().equals(piglin.getPersistentAngerTarget())
-                                || piglin.getTarget() == player
-                                || piglin.getPersistentAngerTarget() == null)) {
+                if (entity instanceof ZombifiedPiglin piglin && isOreAngerAt(piglin, playerId)) {
                     clearPiglinAnger(piglin);
                 }
             }
@@ -182,28 +181,37 @@ public final class NetherOreMechanics {
         clearOreAnger(piglin);
     }
 
-    private static void markOreAnger(ServerLevel level, ZombifiedPiglin piglin, Player player) {
+    private static void markOreAnger(ZombifiedPiglin piglin, Player player) {
         CompoundTag data = piglin.getPersistentData();
         data.putString(ORE_ANGER_TARGET, player.getUUID().toString());
-        data.putLong(ORE_ANGER_EXPIRES, level.getGameTime() + piglin.getRemainingPersistentAngerTime());
+        data.remove(LEGACY_ORE_ANGER_EXPIRES);
     }
 
-    public static boolean hasOreAnger(ServerLevel level, ZombifiedPiglin piglin) {
+    public static boolean hasOreAnger(ZombifiedPiglin piglin) {
         CompoundTag data = piglin.getPersistentData();
-        if (!data.contains(ORE_ANGER_TARGET) || !data.contains(ORE_ANGER_EXPIRES)) {
+        if (!data.contains(ORE_ANGER_TARGET)) {
             return false;
         }
-        if (level.getGameTime() > data.getLong(ORE_ANGER_EXPIRES)) {
+        if (!piglin.isAngry() && piglin.getTarget() == null && piglin.getPersistentAngerTarget() == null) {
+            clearOreAnger(piglin);
+            return false;
+        }
+        UUID persistentTarget = piglin.getPersistentAngerTarget();
+        if (persistentTarget != null && !persistentTarget.toString().equals(data.getString(ORE_ANGER_TARGET))) {
             clearOreAnger(piglin);
             return false;
         }
         return true;
     }
 
-    private static void clearOreAnger(ZombifiedPiglin piglin) {
+    public static boolean isOreAngerAt(ZombifiedPiglin piglin, UUID playerId) {
+        return hasOreAnger(piglin) && playerId.toString().equals(piglin.getPersistentData().getString(ORE_ANGER_TARGET));
+    }
+
+    public static void clearOreAnger(ZombifiedPiglin piglin) {
         CompoundTag data = piglin.getPersistentData();
         data.remove(ORE_ANGER_TARGET);
-        data.remove(ORE_ANGER_EXPIRES);
+        data.remove(LEGACY_ORE_ANGER_EXPIRES);
     }
 
     /**
@@ -251,6 +259,24 @@ public final class NetherOreMechanics {
     }
 
     /**
+     * Rolls the chance to spawn a Netherfish from a mined Nether ore.
+     */
+    public static NetherfishEntity trySpawnNetherfish(ServerLevel level, BlockPos pos, float chanceMultiplier) {
+        if (level.getDifficulty() == Difficulty.PEACEFUL
+                || !NeoConfig.HAZARDS_ENABLED.get()
+                || !NeoConfig.NETHERFISH_ENABLED.get()) {
+            return null;
+        }
+
+        double spawnChance = NeoConfig.NETHERFISH_ORE_SPAWN_CHANCE.get() * Math.max(0.0F, chanceMultiplier);
+        if (spawnChance <= 0.0D || level.random.nextDouble() * 100.0D >= spawnChance) {
+            return null;
+        }
+
+        return InfestedNetherrackBlock.spawnInfestation(level, pos);
+    }
+
+    /**
      * Arms ores caught in an explosion. This is what turns an armed ore into a
      * chain reaction on Normal and Hard difficulty.
      */
@@ -260,6 +286,7 @@ public final class NetherOreMechanics {
             return;
         }
 
+        BlockPos soundOrigin = null;
         for (BlockPos pos : affectedBlocks) {
             BlockState state = level.getBlockState(pos);
             if (!isNetherOre(state)) {
@@ -269,7 +296,13 @@ public final class NetherOreMechanics {
                 continue;
             }
 
-            armOre(level, pos, state);
+            if (armOre(level, pos, state) && soundOrigin == null) {
+                soundOrigin = pos;
+            }
+        }
+
+        if (soundOrigin != null) {
+            level.playSound(null, soundOrigin, SoundEvents.TNT_PRIMED, SoundSource.BLOCKS, 1.0F, 1.0F);
         }
     }
 
@@ -324,6 +357,7 @@ public final class NetherOreMechanics {
 
         drops.clear();
         drops.add(replacement);
+        event.setDroppedExperience(0);
     }
 
     public static ItemStack createUnstableStack(BlockState state) {
@@ -332,12 +366,7 @@ public final class NetherOreMechanics {
             return ItemStack.EMPTY;
         }
 
-        ItemStack stack = new ItemStack(item);
-        stack.set(Registration.UNSTABLE_ORE.get(), Unit.INSTANCE);
-        stack.set(DataComponents.LORE, new ItemLore(List.of(
-                Component.translatable("item." + NetherendingOres.MOD_ID + ".unstable_ore.desc")
-        )));
-        return stack;
+        return new ItemStack(item);
     }
 
     public static boolean isUnstable(ItemStack stack) {
@@ -356,7 +385,7 @@ public final class NetherOreMechanics {
             for (Entity entity : entities) {
                 if (entity instanceof ArmedNetherOreEntity armed) {
                     armed.discard();
-                } else if (entity instanceof ZombifiedPiglin piglin && hasOreAnger(level, piglin)) {
+                } else if (entity instanceof ZombifiedPiglin piglin && hasOreAnger(piglin)) {
                     clearPiglinAnger(piglin);
                 }
             }

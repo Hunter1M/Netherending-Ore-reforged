@@ -26,6 +26,10 @@ public class NeoBlockTags extends BlockTagsProvider {
         for (NeoOreBlocks ore : NeoOreBlocks.values()) {
             tag(Tags.Blocks.ORES).add(ore.getBlock());
             tag(ore.getOreBlockTag()).add(ore.getBlock());
+            for (String alias : ore.getOreAliases()) {
+                tag(BlockTags.create(ResourceLocation.fromNamespaceAndPath("c", "ores/" + alias)))
+                        .add(ore.getBlock());
+            }
             tag(ore.getBlockTagKey()).add(ore.getBlock());
             tag(ore.isDenseOre() ? Tags.Blocks.ORE_RATES_DENSE : Tags.Blocks.ORE_RATES_SINGULAR)
                     .add(ore.getBlock());
@@ -40,6 +44,7 @@ public class NeoBlockTags extends BlockTagsProvider {
             }
         }
 
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(Registration.INFESTED_NETHERRACK.get());
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(Registration.EXPLODING_NETHER_ORES_CREATIVE_TAB_BLOCK.get());
     }
 

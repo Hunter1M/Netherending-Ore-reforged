@@ -28,6 +28,9 @@ public class NeoBlockStates extends BlockStateProvider {
             }
         }
 
+        simpleBlock(Registration.INFESTED_NETHERRACK.get(),
+                models().cubeAll("infested_netherrack", mcLoc("block/netherrack")));
+
         String path = "block/exploding_nether_ores_creative_tab_block_";
         ResourceLocation north = modLoc(path + "north");
         ResourceLocation south = modLoc(path + "south");
@@ -36,7 +39,7 @@ public class NeoBlockStates extends BlockStateProvider {
         simpleBlock(Registration.EXPLODING_NETHER_ORES_CREATIVE_TAB_BLOCK.get(), models().cube(
                 Registration.EXPLODING_NETHER_ORES_CREATIVE_TAB_BLOCK.getId().getPath(),
                 north, east, north, south, east, west
-        ));
+        ).texture("particle", north));
     }
 
 }

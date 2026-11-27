@@ -1,0 +1,29 @@
+{
+  "type": "explodingnetherores:conditional_ore",
+  "config": {
+    "category": "end",
+    "mods": [
+      "projectred_core",
+      "projectred_exploration"
+    ],
+    "ore": {
+      "discard_chance_on_air_exposure": 0.0,
+      "size": 3,
+      "targets": [
+        {
+          "state": {
+            "Name": "explodingnetherores:end_sapphire_ore"
+          },
+          "target": {
+            "predicate_type": "minecraft:tag_match",
+            "tag": "c:end_stones"
+          }
+        }
+      ]
+    },
+    "tags": [
+      "c:gems/sapphire",
+      "c:ores/sapphire"
+    ]
+  }
+}

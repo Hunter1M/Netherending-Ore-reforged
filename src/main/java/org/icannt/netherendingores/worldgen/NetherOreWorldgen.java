@@ -138,12 +138,11 @@ public final class NetherOreWorldgen {
             "projectred_exploration");
     private static final List<String> NICKEL_MODS = List.of(
             "thermal", "thermal_foundation", "thermalfoundation", "immersiveengineering", "nuclearcraft");
-    private static final List<String> OSMIUM_MODS = List.of("mekanism", "nuclearcraft");
+    private static final List<String> OSMIUM_MODS = List.of("mekanism");
     private static final List<String> URANIUM_MODS = List.of(
             "mekanism", "nuclearcraft", "electrodynamics", "ic2", "ic2classic", "ic2nostalgia",
             "bigreactors", "extremereactors", "biggerreactors", "immersiveengineering");
-    private static final List<String> ZINC_MODS = List.of(
-            "create", "nuclearcraft", "thermal", "thermal_foundation", "thermalfoundation");
+    private static final List<String> ZINC_MODS = List.of("create", "nuclearcraft");
     private static final List<String> YELLORITE_MODS = List.of(
             "bigreactors", "extremereactors", "biggerreactors");
     private static final List<String> APATITE_MODS = List.of(
@@ -158,29 +157,53 @@ public final class NetherOreWorldgen {
             "mekanism", "nuclearcraft", "electrodynamics", "immersiveengineering",
             "thermal", "thermal_foundation", "thermalfoundation");
     private static final List<String> PROJECT_RED_MODS = List.of("projectred_core", "projectred_exploration");
-    private static final List<String> TUNGSTEN_MODS = List.of("nuclearcraft");
+    private static final List<String> TUNGSTEN_MODS = List.of();
     private static final List<String> TESLATITE_MODS = List.of("bluepower");
+    private static final List<String> COBALT_MODS = List.of("tconstruct", "nuclearcraft");
+
+    private static final Map<String, List<String>> MODS_BY_ORE_TYPE = Map.ofEntries(
+            Map.entry("amethyst", List.of()),
+            Map.entry("apatite", APATITE_MODS),
+            Map.entry("cinnabar", CINNABAR_MODS),
+            Map.entry("cobalt", COBALT_MODS),
+            Map.entry("fluorite", FLUORITE_MODS),
+            Map.entry("green_sapphire", PROJECT_RED_MODS),
+            Map.entry("lead", LEAD_MODS),
+            Map.entry("nickel", NICKEL_MODS),
+            Map.entry("niter", NITER_MODS),
+            Map.entry("osmium", OSMIUM_MODS),
+            Map.entry("ruby", PROJECT_RED_MODS),
+            Map.entry("sapphire", PROJECT_RED_MODS),
+            Map.entry("silver", SILVER_MODS),
+            Map.entry("sulfur", SULFUR_MODS),
+            Map.entry("teslatite", TESLATITE_MODS),
+            Map.entry("tin", TIN_MODS),
+            Map.entry("tungsten", TUNGSTEN_MODS),
+            Map.entry("uranium", URANIUM_MODS),
+            Map.entry("yellorite", YELLORITE_MODS),
+            Map.entry("zinc", ZINC_MODS)
+    );
 
     private static final Map<NeoOreBlocks, WorldgenCondition> CONDITIONS = Map.ofEntries(
-            Map.entry(NeoOreBlocks.NETHER_AMETHYST_ORE, WorldgenCondition.modded(List.of(), NeoOreBlocks.NETHER_AMETHYST_ORE)),
-            Map.entry(NeoOreBlocks.NETHER_APATITE_ORE, WorldgenCondition.modded(APATITE_MODS, NeoOreBlocks.NETHER_APATITE_ORE)),
-            Map.entry(NeoOreBlocks.NETHER_CINNABAR_ORE, WorldgenCondition.modded(CINNABAR_MODS, NeoOreBlocks.NETHER_CINNABAR_ORE)),
-            Map.entry(NeoOreBlocks.NETHER_FLUORITE_ORE, WorldgenCondition.modded(FLUORITE_MODS, NeoOreBlocks.NETHER_FLUORITE_ORE)),
-            Map.entry(NeoOreBlocks.NETHER_GREEN_SAPPHIRE_ORE, WorldgenCondition.modded(PROJECT_RED_MODS, NeoOreBlocks.NETHER_GREEN_SAPPHIRE_ORE)),
-            Map.entry(NeoOreBlocks.NETHER_LEAD_ORE, WorldgenCondition.modded(LEAD_MODS, NeoOreBlocks.NETHER_LEAD_ORE)),
-            Map.entry(NeoOreBlocks.NETHER_NICKEL_ORE, WorldgenCondition.modded(NICKEL_MODS, NeoOreBlocks.NETHER_NICKEL_ORE)),
-            Map.entry(NeoOreBlocks.NETHER_NITER_ORE, WorldgenCondition.modded(NITER_MODS, NeoOreBlocks.NETHER_NITER_ORE)),
-            Map.entry(NeoOreBlocks.NETHER_OSMIUM_ORE, WorldgenCondition.modded(OSMIUM_MODS, NeoOreBlocks.NETHER_OSMIUM_ORE)),
-            Map.entry(NeoOreBlocks.NETHER_RUBY_ORE, WorldgenCondition.modded(PROJECT_RED_MODS, NeoOreBlocks.NETHER_RUBY_ORE)),
-            Map.entry(NeoOreBlocks.NETHER_SAPPHIRE_ORE, WorldgenCondition.modded(PROJECT_RED_MODS, NeoOreBlocks.NETHER_SAPPHIRE_ORE)),
-            Map.entry(NeoOreBlocks.NETHER_SILVER_ORE, WorldgenCondition.modded(SILVER_MODS, NeoOreBlocks.NETHER_SILVER_ORE)),
-            Map.entry(NeoOreBlocks.NETHER_SULFUR_ORE, WorldgenCondition.modded(SULFUR_MODS, NeoOreBlocks.NETHER_SULFUR_ORE)),
-            Map.entry(NeoOreBlocks.NETHER_TESLATITE_ORE, WorldgenCondition.modded(TESLATITE_MODS, NeoOreBlocks.NETHER_TESLATITE_ORE)),
-            Map.entry(NeoOreBlocks.NETHER_TIN_ORE, WorldgenCondition.modded(TIN_MODS, NeoOreBlocks.NETHER_TIN_ORE)),
-            Map.entry(NeoOreBlocks.NETHER_TUNGSTEN_ORE, WorldgenCondition.modded(TUNGSTEN_MODS, NeoOreBlocks.NETHER_TUNGSTEN_ORE)),
-            Map.entry(NeoOreBlocks.NETHER_URANIUM_ORE, WorldgenCondition.modded(URANIUM_MODS, NeoOreBlocks.NETHER_URANIUM_ORE)),
-            Map.entry(NeoOreBlocks.NETHER_YELLORITE_ORE, WorldgenCondition.modded(YELLORITE_MODS, NeoOreBlocks.NETHER_YELLORITE_ORE)),
-            Map.entry(NeoOreBlocks.NETHER_ZINC_ORE, WorldgenCondition.modded(ZINC_MODS, NeoOreBlocks.NETHER_ZINC_ORE))
+            Map.entry(NeoOreBlocks.NETHER_AMETHYST_ORE, conditionForModdedOre(NeoOreBlocks.NETHER_AMETHYST_ORE)),
+            Map.entry(NeoOreBlocks.NETHER_APATITE_ORE, conditionForModdedOre(NeoOreBlocks.NETHER_APATITE_ORE)),
+            Map.entry(NeoOreBlocks.NETHER_CINNABAR_ORE, conditionForModdedOre(NeoOreBlocks.NETHER_CINNABAR_ORE)),
+            Map.entry(NeoOreBlocks.NETHER_FLUORITE_ORE, conditionForModdedOre(NeoOreBlocks.NETHER_FLUORITE_ORE)),
+            Map.entry(NeoOreBlocks.NETHER_GREEN_SAPPHIRE_ORE, conditionForModdedOre(NeoOreBlocks.NETHER_GREEN_SAPPHIRE_ORE)),
+            Map.entry(NeoOreBlocks.NETHER_LEAD_ORE, conditionForModdedOre(NeoOreBlocks.NETHER_LEAD_ORE)),
+            Map.entry(NeoOreBlocks.NETHER_NICKEL_ORE, conditionForModdedOre(NeoOreBlocks.NETHER_NICKEL_ORE)),
+            Map.entry(NeoOreBlocks.NETHER_NITER_ORE, conditionForModdedOre(NeoOreBlocks.NETHER_NITER_ORE)),
+            Map.entry(NeoOreBlocks.NETHER_OSMIUM_ORE, conditionForModdedOre(NeoOreBlocks.NETHER_OSMIUM_ORE)),
+            Map.entry(NeoOreBlocks.NETHER_RUBY_ORE, conditionForModdedOre(NeoOreBlocks.NETHER_RUBY_ORE)),
+            Map.entry(NeoOreBlocks.NETHER_SAPPHIRE_ORE, conditionForModdedOre(NeoOreBlocks.NETHER_SAPPHIRE_ORE)),
+            Map.entry(NeoOreBlocks.NETHER_SILVER_ORE, conditionForModdedOre(NeoOreBlocks.NETHER_SILVER_ORE)),
+            Map.entry(NeoOreBlocks.NETHER_SULFUR_ORE, conditionForModdedOre(NeoOreBlocks.NETHER_SULFUR_ORE)),
+            Map.entry(NeoOreBlocks.NETHER_TESLATITE_ORE, conditionForModdedOre(NeoOreBlocks.NETHER_TESLATITE_ORE)),
+            Map.entry(NeoOreBlocks.NETHER_TIN_ORE, conditionForModdedOre(NeoOreBlocks.NETHER_TIN_ORE)),
+            Map.entry(NeoOreBlocks.NETHER_TUNGSTEN_ORE, conditionForModdedOre(NeoOreBlocks.NETHER_TUNGSTEN_ORE)),
+            Map.entry(NeoOreBlocks.NETHER_URANIUM_ORE, conditionForModdedOre(NeoOreBlocks.NETHER_URANIUM_ORE)),
+            Map.entry(NeoOreBlocks.NETHER_YELLORITE_ORE, conditionForModdedOre(NeoOreBlocks.NETHER_YELLORITE_ORE)),
+            Map.entry(NeoOreBlocks.NETHER_ZINC_ORE, conditionForModdedOre(NeoOreBlocks.NETHER_ZINC_ORE))
     );
 
     static {
@@ -218,10 +241,18 @@ public final class NetherOreWorldgen {
         return condition != null ? condition : WorldgenCondition.NEVER;
     }
 
+    static WorldgenCondition conditionForModdedOre(NeoOreBlocks ore) {
+        List<String> mods = MODS_BY_ORE_TYPE.get(ore.getOreType());
+        if (mods == null) {
+            return WorldgenCondition.NEVER;
+        }
+        return WorldgenCondition.modded(mods, ore);
+    }
+
     private static List<String> conditionTags(NeoOreBlocks ore) {
-        if (ore == NeoOreBlocks.NETHER_AMETHYST_ORE) {
-            // Vanilla has amethyst shards, but no amethyst ore. Only generate a
-            // Nether amethyst ore when another mod actually adds an amethyst ore.
+        if ("amethyst".equals(ore.getOreType())) {
+            // Vanilla has amethyst shards, but no amethyst ore. Only generate
+            // amethyst ores when another mod actually adds an amethyst ore.
             return List.of("c:ores/amethyst");
         }
 
